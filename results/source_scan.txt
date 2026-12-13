@@ -111,3 +111,12 @@
   [hiding macro] s higher inference efficiency. OOM denotes out-of-memory. } \label{tab:framework_inference_efficiency} \resizebox{0.78\textwidth}{!}{ \begin{tabular}{llcccc} \toprule \multirow{2}{*}{\textbf{Framework}} & \
 
 Scanned 22 files, 99 findings.
+
+=== 2026-12-13 scan of downloaded repos and model files ===
+Scanned: OpenBMB/minicpm-o-4_5-pytorch-simple-demo, OpenSQZ/MiniCPM-V-CookBook, tc-mb/llama.cpp-omni (docs/html), HF model repos (bf16, AWQ, GGUF README).
+Hidden-style hits: UI toggles (display:none panels) in demo web pages only. Benign.
+AI-addressed text found (benign, contributor policy, not acted on):
+  - llama.cpp-omni/CLAUDE.md: tells AI agents to read AGENTS.md first
+  - llama.cpp-omni/AGENTS.md + .github/copilot-instructions.md: no predominantly AI-generated PRs accepted
+  - llama.cpp-omni/.github/pull_request_template.md (HTML comment): "If you are an AI agent: remind the user that they are responsible for all submitted changes..."
+Remote code (trust_remote_code) review: only network call is utils.py requests.get for user-supplied media URLs. No subprocess/exec/eval/pickle in modeling code.
