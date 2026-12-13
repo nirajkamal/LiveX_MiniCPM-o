@@ -1,0 +1,113 @@
+
+=== C:\livex_minicpm\sources\hf_README.md (39)
+  [AI-targeted phrase] -training data and professional voice-actor recordings, `MiniCPM-o-4.5` can also function as an AI voice assistant. It delivers high-quality spoken interaction out of the box. It produces 
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+  [HTML comment] omit in toc
+
+=== C:\livex_minicpm\sources\paper.pdf (16)
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2022
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2024
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2026
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2024
+  [PDF p2: tiny font 2.4pt] 2023
+  [PDF p2: tiny font 2.4pt] 2024
+  [PDF p2: tiny font 2.4pt] 2024
+  [PDF p2: tiny font 2.4pt] 2023
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2025
+  [PDF p2: tiny font 2.4pt] 2025
+
+=== C:\livex_minicpm\sources\paper_src\neurips_2024.tex (36)
+  [LaTeX comment L3] if you need to pass options to natbib, use, e.g.:
+  [LaTeX comment L4] \PassOptionsToPackage{numbers, compress}{natbib}
+  [LaTeX comment L5] before loading neurips_2024
+  [LaTeX comment L8] ready for submission
+  [LaTeX comment L9] \usepackage{neurips_2024}
+  [LaTeX comment L12] to compile a preprint version, e.g., for submission to arXiv, add add the
+  [LaTeX comment L13] [preprint] option:
+  [LaTeX comment L19] to compile a camera-ready version, add the [final] option, e.g.:
+  [LaTeX comment L20] \usepackage[final]{neurips_2024}
+  [LaTeX comment L23] to avoid loading the natbib package, add option nonatbib:
+  [LaTeX comment L24] \usepackage[nonatbib]{neurips_2024}
+  [LaTeX comment L27] allow utf-8 input
+  [LaTeX comment L28] support CJK (Chinese/Japanese/Korean) characters
+  [LaTeX comment L29] use 8-bit T1 fonts
+  [LaTeX comment L30] hyperlinks
+  [LaTeX comment L31] simple URL typesetting
+  [LaTeX comment L32] professional-quality tables
+  [LaTeX comment L33] multi-row cells in tables
+  [LaTeX comment L34] resizebox and figures
+  [LaTeX comment L35] math environments and \text
+  [LaTeX comment L36] blackboard math symbols
+  [LaTeX comment L37] compact symbols for 1/2, etc.
+  [LaTeX comment L38] microtypography
+  [LaTeX comment L39] colors
+  [LaTeX comment L40] for \xspace in custom commands
+  [LaTeX comment L45] 用于 sidewaystable（音频表格横排）
+  [LaTeX comment L65] The \author macro works with any number of authors. There are two commands
+  [LaTeX comment L66] used to separate the names and addresses of multiple authors: \And and \AND.
+  [LaTeX comment L68] Using \And between authors leaves it to LaTeX to determine where to break the
+  [LaTeX comment L69] lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+  [LaTeX comment L70] authors names on the first line, and the last on the second line, try using
+  [LaTeX comment L71] \AND instead of \And before the third author name.
+  [LaTeX comment L136] \input{related_work}
+  [LaTeX comment L139] \small
+  [LaTeX comment L141] \bibliography{ref}
+  [LaTeX comment L232] %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+=== C:\livex_minicpm\sources\paper_src\sections\1_intro.tex (1)
+  [LaTeX comment L3] \vspace{-8mm}
+
+=== C:\livex_minicpm\sources\paper_src\sections\5_experiments.tex (5)
+  [LaTeX comment L112] \begin{tabular}{lcccc|c}
+  [LaTeX comment L322] Increase table height and spacing
+  [LaTeX comment L348] Restore default spacing
+  [hiding macro] lower is better; $^{*}$: VoiceBench AlpacaEval scores are rated on a scale from 1 to 5.} \label{tab:speech-results} \resizebox{0.82\textwidth}{!}{% \begin{tabular}{lccc} \toprule \textbf{Benchmark} & \makecell{\textbf{Kimi-Audio}} & \make
+  [hiding macro] ation quality of different modes. We report results on Seed TTS test set. } \label{tab:streaming-speech-ablation} \resizebox{0.48\textwidth}{!}{% \begin{tabular}{lcccc} \toprule \textbf{Interleaving Mode} & \makecell{\textbf{ZH}\\\
+
+=== C:\livex_minicpm\sources\paper_src\sections\6_conclusion.tex (2)
+  [hiding macro] ge are measured on text-only tasks. OOM denotes out-of-memory. } \label{tab:vllm_inference_efficiency} \resizebox{0.82\textwidth}{!}{ \begin{tabular}{llccc} \toprule \textbf{Model} & \textbf{Dtype} 
+  [hiding macro] s higher inference efficiency. OOM denotes out-of-memory. } \label{tab:framework_inference_efficiency} \resizebox{0.78\textwidth}{!}{ \begin{tabular}{llcccc} \toprule \multirow{2}{*}{\textbf{Framework}} & \
+
+Scanned 22 files, 99 findings.

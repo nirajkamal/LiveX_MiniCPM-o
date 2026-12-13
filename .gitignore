@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+*.safetensors
+*.gguf
+*.pt
+*.onnx
+.env
+outputs/raw_audio/
+desktop.ini
