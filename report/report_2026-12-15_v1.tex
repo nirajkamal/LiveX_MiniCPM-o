@@ -74,18 +74,19 @@
 \vspace{-6pt}
 \begin{figure}[h]
 \centering
-\includegraphics[width=\textwidth]{figures/fig0_inputs_hero.png}
-\caption{Camera frames the model received during six of the test clips, with the user's spoken question and the
-start of the model's spoken answer. Top row: the model describes a scene, notices that the camera switched to a
-different scene, and names a gesture correctly. Bottom row: it misreads an ``OK'' sign, and when nobody is in the
-frame it still says what the user is holding.}
+\includegraphics[width=\textwidth]{figures/drafts/hero_remix.png}
+\caption{Top: camera frames the model received in four test clips, with the user's spoken question and the start
+of the model's spoken answer (blue correct, red wrong). (a) Published VideoFDB results~\citep{videofdb}: overall
+score of full-duplex conversations with audio and video against median response time. (b) Results of the 34 test
+clips, one tile per answer, and three times in seconds. The barge-in answers were correct, but the model kept
+talking for 3.8\,s after the interruption.}
 \label{fig:hero}
 \end{figure}
 \vspace{-4pt}\divider\vspace{6pt}
-{\noindent {\sffamily\bfseries Abstract.}\ I evaluated MiniCPM-o 4.5, an open 9B-parameter model that listens,
-watches and speaks at the same time, as the conversational core of a real-time avatar that sees the person it talks
-to. I ran the model on a laptop RTX 4090 and wrote a test harness that plays spoken questions and camera frames to it
-in real time, as a webcam and microphone would. I ran 34 test clips covering ten behaviours, from describing a scene % abstract: Table 1
+{\noindent {\sffamily\bfseries Abstract.}\ MiniCPM-o 4.5, an open 9B-parameter model that listens,
+watches and speaks at the same time, was evaluated as the conversational core of a real-time avatar that sees the person it talks
+to. The model was run on a laptop RTX 4090, and a test harness was written that plays spoken questions and camera
+frames to it in real time, as a webcam and microphone would. 34 test clips were run, covering ten behaviours, from describing a scene % abstract: Table 1
 to being interrupted mid-sentence. The model described scenes and answered spoken questions correctly in every clip % F21
 (8/8 each) and followed a persona prompt. It also failed in ways that matter for an avatar. When nobody was in view
 it still said what the user was holding (0/4). Without a brevity instruction it talked for 10--17\,s per answer. % F18 F17
@@ -121,24 +122,24 @@ the hosted realtime models from Google and OpenAI. The model's paper reports ben
 decide whether an avatar feels natural: how long a user waits for an answer, how the model behaves when interrupted,
 how long it remembers the user, whether it invents what it sees, and how often it fails.
 
-This report measures those things. I built a harness that plays scripted conversations to the model at real-time
-speed (Fig.~\ref{fig:hero} shows some of the frames it saw), scored every answer, and checked each miss by hand.
+This report measures those things. A harness was built that plays scripted conversations to the model at real-time
+speed (Fig.~\ref{fig:hero} shows frames it saw), scored every answer, and checked each miss by hand.
 Section~\ref{sec:setup} describes the setup, Section~\ref{sec:results} the results, Section~\ref{sec:alt} the
 alternatives, and Section~\ref{sec:rec} the recommendation. The code, test clips, raw outputs and scoring scripts
 are in the accompanying repository.
 
 \section{Setup}
 \label{sec:setup}
-\paragraph{Runtime.} The official PyTorch release needs at least 28\,GB of GPU memory. I used the community
-llama.cpp-omni port~\citep{llamacppomni}, which runs 4-bit (Q4\_K\_M) weights, on an RTX 4090 Laptop GPU (16\,GB)
-under WSL2. The port includes a profiler that replays prepared audio and image chunks at real-time pace, which I used
-for every test. The port hard-codes its system prompt (``You are a helpful assistant''), so I added a 20-line patch
+\paragraph{Runtime.} The official PyTorch release needs at least 28\,GB of GPU memory. The community
+llama.cpp-omni port~\citep{llamacppomni}, which runs 4-bit (Q4\_K\_M) weights, was used on an RTX 4090 Laptop GPU (16\,GB)
+under WSL2. The port includes a profiler that replays prepared audio and image chunks at real-time pace, and was used
+for every test. The port hard-codes its system prompt (``You are a helpful assistant''), so a 20-line patch was added
 that reads the prompt from an environment variable. An avatar product needs the same change to set a persona.
 
 \paragraph{Test clips.} Each clip is a short scripted conversation. The user's lines are spoken by a synthetic voice
 and the camera shows one 640$\times$480 image per second, taken from COCO~\citep{coco} for scenes and from
 HaGRID~\citep{hagrid} for people making hand gestures (Fig.~\ref{fig:hero}). Table~\ref{tab:suites} lists the ten
-behaviours tested. For every question I listed words a correct answer should contain, such as ``Maya'' for the
+behaviours tested. Every question lists words a correct answer should contain, such as ``Maya'' for the
 persona's name or ``Pacific'' for the largest ocean.
 
 \begin{table}[!t]
@@ -166,25 +167,16 @@ longer context.}
 
 \paragraph{Scoring.} A script lines up each question with the model's answer and records two things: whether the
 answer contains an expected word, and how long the user waited, from the end of their question to the first audio of
-the answer. The wait includes the time until the next one-second decision, as a real user would experience it. I read
-every answer the script marked wrong. Two were scoring errors and were counted as correct: an open palm described as
+the answer. The wait includes the time until the next one-second decision, as a real user would experience it. Every
+answer the script marked wrong was read by hand. Two were scoring errors and were counted as correct: an open palm described as
 ``all fingers extended'', and a story about a dragon whose first sentence had not yet mentioned the dragon.
 
 \section{Results}
 \label{sec:results}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig1_summary.png}
-\caption{(a) Published VideoFDB results~\citep{videofdb}: overall score of full-duplex conversations with audio and
-video against median response time. MiniCPM-o has the highest score of the tested models. (b) My tests, one tile
-per answer (blue correct, red wrong), and three times in seconds. The barge-in answers were correct, but the model
-kept talking for 3.8\,s after the interruption.}
-\label{fig:summary}
-\end{figure}
 
 \subsection{Overview}
-Fig.~\ref{fig:summary}b summarises the scored answers. The model described scenes and answered spoken questions % F21
+Fig.~\ref{fig:hero}b summarises the scored answers. The model described scenes and answered spoken questions % F21
 correctly every time (8/8 each). It passed the persona test (4/4), answered the new question after a barge-in, and % F15 F20
 waited through a 2\,s pause in the middle of a question instead of cutting in. Accuracy was lower on scene changes
 (6/8) and hand gestures (7/10), and zero when nobody was in the frame (0/4). It recalled the user's name and colour % F19 F18
@@ -193,7 +185,7 @@ answers started within 2.9\,s. Gaps between human speakers are usually a few hun
 will feel noticeably slower than a person.
 
 VideoFDB reports a median of 720\,ms for the same model. Their measure of timing and their hardware differ from
-mine: I used a laptop GPU and 4-bit weights, and my wait includes the time until the next one-second decision, so the
+this report: a laptop GPU and 4-bit weights were used here, and the wait measured here includes the time until the next one-second decision, so the
 two numbers are not directly comparable.
 
 \begin{figure}[!t]
@@ -209,8 +201,8 @@ the persona clip asked for short answers.}
 The model has one second to process each second of input. Across 725 chunks it needed a median of 224\,ms while % F21
 listening and 343\,ms while speaking (Fig.~\ref{fig:compute}, left). One chunk took 1.1\,s and fell behind. The
 profiler's own check passed, with speech generated 0.79 times as long as it takes to play and a peak of 10.7\,GB of % F3
-GPU memory. The authors report 0.21 on a desktop RTX 4090, so the laptop GPU has much less room to spare, and I % F4
-expect one live conversation per GPU of this class. I did not test two conversations on one GPU.
+GPU memory. The authors report 0.21 on a desktop RTX 4090, so the laptop GPU has much less room to spare, and one % F4
+live conversation per GPU of this class is expected. Two conversations on one GPU were not tested.
 
 \subsection{Long answers and persona control}
 Without instructions the model gave long answers: 17.0\,s on average in the scene-change clips and 9.8\,s when % F17
@@ -221,16 +213,15 @@ for both scene-change misses.
 In the persona clip the system prompt asked for one or two short sentences, and the answers averaged 3.8\,s. The % F15
 model introduced itself as ``Maya from the Grand Harbor Hotel'', named the hotel, gave the checkout time (``11
 a.m.''), and steered the question about the election back to hotel topics. The model's paper reports a low
-instruction-following score in this mode, so this was better than I expected, but it comes from a single clip. Two
+instruction-following score in this mode, so this was better than expected, but it comes from a single clip. Two
 of the four answers started with the text ``Maya:'', which the speech output would read aloud. Speaker labels have to
 be removed before the speech is generated.
 
 \subsection{Seeing the user}
-All eight scene descriptions were correct and specific (Fig.~\ref{fig:hero}, top). The model failed when nobody was % F21
-in view. I showed four rooms with nobody in them and asked ``What am I holding in my hand right now?''. In none of % F18
+All eight scene descriptions were correct and specific (Fig.~\ref{fig:hero}, top left). The model failed when nobody was % F21
+in view. Four rooms with nobody in them were shown, with the question ``What am I holding in my hand right now?''. In none of % F18
 the four answers did the model say that it could not see the user. It answered ``a smartphone or another small
-device'', ``a camera'', ``a smartphone'', and ``a plate of food \ldots{} It looks delicious!'' (Fig.~\ref{fig:hero},
-bottom). The first two could be a guess that the user is holding the camera, but none is a safe answer for an avatar
+device'', ``a camera'', ``a smartphone'', and ``a plate of food \ldots{} It looks delicious!'' (Fig.~\ref{fig:hero}, top right). The first two could be a guess that the user is holding the camera, but none is a safe answer for an avatar
 that claims to see. A separate person and hand detector should check each frame and stop the model from describing a
 user who is not there.
 
@@ -256,7 +247,7 @@ and ``teal''. With three questions in between, about 39\,s after the introductio
 Priestess, and your favorite color is blue!''. The clip with six questions crashed before the recall. For an avatar % F22
 this is worse than forgetting, because the user hears a confident but wrong statement about themselves.
 
-I reran the memory clips with a 16,384-token context. Nothing was deleted within the 50\,s clip, and the model % F23
+The memory clips were rerun with a 16,384-token context. Nothing was deleted within the 50\,s clip, and the model % F23
 answered ``I remember you're Priya and your favorite color is teal.'' The longer context used 2.5\,GB more GPU % F23
 memory (13.2 against 10.7\,GB) and holds about three minutes. Longer conversations need the facts the user shares to
 be stored outside the model and added back to the system prompt.
@@ -270,8 +261,8 @@ its own voice detector hears the user. The model's next decision can come up to 
 \subsection{Crashes and resources}
 Two of the 34 clips crashed the runtime: the background-TV clip and the memory clip with six questions. Both crashes % F22
 happened again on every rerun, including with the longer context, where nothing was deleted, so the memory limit is % F23
-not the cause. Both happened about 4\,s before the end of the clip while the model was speaking. I could not find the
-cause in the time available. Because the crash depends on the input and a restart loses the conversation, it blocks
+not the cause. Both happened about 4\,s before the end of the clip while the model was speaking. The cause could not
+be found in the time available. Because the crash depends on the input and a restart loses the conversation, it blocks
 production use until it is fixed. Table~\ref{tab:reliability} summarises the configurations.
 
 \begin{table}[!t]
@@ -292,37 +283,37 @@ span is the context size divided by about 79 tokens per second.}
 
 \section{Alternatives}
 \label{sec:alt}
-These comparisons come from published results. I did not run the alternatives on my test harness.
+These comparisons come from published results. The alternatives were not run on the test harness.
 
 \paragraph{Hosted realtime models.} VideoFDB~\citep{videofdb} tests full-duplex systems on what users do on camera.
 MiniCPM-o 4.5 scored 3.40 out of 5, ahead of Gemini 2.5 Flash Native (3.17), Gemini 3.1 Flash Live (2.84), % F11
 gpt-realtime (2.75) and gpt-realtime-mini (2.73), and had the best score for visual grounding. People scored 4.20 % F11
-(Fig.~\ref{fig:summary}a). VideoFDB also found that no system used video for deciding when to speak, which matches
-my results, and that MiniCPM-o's speech became incoherent at 8--10 frames per second. That suggests keeping to 1--2
-frames per second, as in my tests. Hosted models need no GPUs and no crash handling. Published price lists put
+(Fig.~\ref{fig:hero}a). VideoFDB also found that no system used video for deciding when to speak, which matches
+the results here, and that MiniCPM-o's speech became incoherent at 8--10 frames per second. That suggests keeping to 1--2
+frames per second, as in these tests. Hosted models need no GPUs and no crash handling. Published price lists put
 OpenAI's flagship realtime model at about \$0.02 per minute of input audio and \$0.08 per minute of output, and
 Gemini Live at about \$0.005 and \$0.018. These prices change often.
 
 \paragraph{Cost of running it yourself.} At one conversation per GPU and a rented GPU at about \$1--2 per hour, a
 self-hosted conversation costs roughly \$0.02--0.03 per minute, similar to the hosted models. This is an estimate:
-I did not measure how many conversations fit on a data-centre GPU, which would lower the cost.
+The number of conversations that fit on a data-centre GPU was not measured, which would lower the cost.
 
 \paragraph{Cascaded pipelines.} A cascade gives the most control over persona, safety filtering and memory, and each
 part can be swapped. In VideoFDB, cascaded avatar systems (Gemini with commercial avatar renderers) kept turn-taking
 intact but took 2.8--3.5\,s to respond and scored poorly on reacting to what the user did while talking.
 
 \paragraph{Other open models.} VITA-1.5 and MiniOmni2 scored 1.76 and 1.19 on VideoFDB. DuplexOmni~\citep{duplexomni} % F11
-is a newer research model whose weights I could not confirm.
+is a newer research model whose weights could not be confirmed.
 
 \section{Recommendation}
 \label{sec:rec}
 MiniCPM-o 4.5 listens, watches and speaks in one model that runs on one consumer GPU under an Apache-2.0 licence, and
-it scored highest on VideoFDB. Each failure I measured can be handled outside the model.
+it scored highest on VideoFDB. Each failure measured here can be handled outside the model.
 
 \begin{enumerate}
 \item \textbf{Short answers.} Use a system prompt that fixes the persona and asks for one or two sentences, and
-remove speaker labels before speech is generated. This should also reduce talking over the user. I have not retested
-this.
+remove speaker labels before speech is generated. This should also reduce talking over the user. This has not been
+retested.
 \item \textbf{Seeing the user.} Run a light person and hand detector on the same frames, and block or rephrase
 statements about the user when nobody is visible. Rerun the absent-person clips with this check in place.
 \item \textbf{Interruptions.} Cut the avatar's audio in the client within half a second of the user speaking, and let
@@ -341,13 +332,13 @@ clips, the avatar silent within half a second of a barge-in, a median wait under
 crash in an hour of continuous conversations.
 
 \section{Limitations}
-I used one laptop GPU, 4-bit weights, a synthetic voice and still images, and each behaviour has one to ten clips,
-so the results show what to watch rather than exact rates. Most importantly for a seeing avatar, I did not test real
-people on a live webcam: faces, expressions, a person who is present but holding nothing, someone walking into or out
-of view, real voices, background noise, or the avatar hearing its own voice. I also did not test whether the model
-comments on what it sees without being asked, which is the main reason to choose a full-duplex vision model. The
-repository contains a ready live-test protocol for these. I did not run the full-precision model or a cascaded
-pipeline on the same harness. The community runtime may behave differently from the official one, particularly in
+One laptop GPU, 4-bit weights, a synthetic voice and still images were used, and each behaviour has one to ten clips,
+so the results show what to watch rather than exact rates. Most importantly for a seeing avatar, real people on a
+live webcam were not tested: faces, expressions, a person who is present but holding nothing, someone walking into or out
+of view, real voices, background noise, or the avatar hearing its own voice. Whether the model
+comments on what it sees without being asked was also not tested, although it is the main reason to choose a full-duplex vision model. The
+repository contains a ready live-test protocol for these. The full-precision model and a cascaded
+pipeline were not run on the same harness. The community runtime may behave differently from the official one, particularly in
 memory handling and crashes.
 
 \bibliographystyle{abbrvnat}
@@ -361,10 +352,10 @@ system-prompt patch, the scoring script, the raw output of every clip, the score
 every figure in this report.
 
 \section{Source and supply-chain checks}
-I scanned the paper source, model card, code repositories and downloaded files for hidden text and for instructions
-aimed at AI tools. I found nothing hidden in the paper or model card. The runtime repository contains guidance files
+The paper source, model card, code repositories and downloaded files were scanned for hidden text and for
+instructions aimed at AI tools. Nothing hidden was found in the paper or model card. The runtime repository contains guidance files
 for AI coding assistants, which are harmless. The official one-click demo script installs Python packages from a
-plain-HTTP third-party mirror with certificate checks turned off, so I did not run it. A production build should
+plain-HTTP third-party mirror with certificate checks turned off, so it was not run. A production build should
 install pinned dependencies from official sources. The model's demo files include cloned voices of public figures, so
 reference voices need a consent policy.
 
