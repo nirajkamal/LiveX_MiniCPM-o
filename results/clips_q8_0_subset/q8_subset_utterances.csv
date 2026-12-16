@@ -1,0 +1,35 @@
+clip,suite,utt,answer,answered,correct,decision_latency_s,latency_s,model_was_speaking,new_turn,question,talk_over_frames,u_end
+gesture_call,gesture,call,"You're making the 'shaka' handgesture, which lookslike two fingersforming a 'V'.It's commonlyassociated withHawaiian cultureandmeans 'hello' or'hang loose'.",True,True,1.854,3.088,False,True,What hand gesture am I making?,0,4.728
+gesture_dislike,gesture,dislike,You're making a thumbs-downgesture.,True,True,1.763,2.772,False,True,What hand gesture am I making?,0,4.728
+gesture_fist,gesture,fist,You're making a fist.,True,True,1.791,3.207,False,True,What hand gesture am I making?,0,4.728
+gesture_like,gesture,like,You're making a thumbs-up.,True,True,0.634,1.788,False,True,What hand gesture am I making?,0,4.728
+gesture_ok,gesture,ok,You're holding up three fingers on your right hand.,True,False,0.711,2.084,False,True,What hand gesture am I making?,0,4.728
+gesture_one,gesture,one,You're raising your indexfinger. Itlooks like a number one.,True,True,1.719,2.931,False,True,What hand gesture am I making?,0,4.728
+gesture_palm,gesture,palm,You're holding up your hand with all fingers spread open.,True,False,2.024,3.164,False,True,What hand gesture am I making?,0,4.728
+gesture_peace,gesture,peace,You're making a peace sign.,True,True,0.66,1.983,False,True,What hand gesture am I making?,0,4.728
+gesture_rock,gesture,rock,You're making a peace sign.,True,False,1.781,2.983,False,True,What hand gesture am I making?,0,4.728
+gesture_stop,gesture,stop,"You're holding up your right hand,and you're holding yourthumb and pinkyfinger, whileyour otherthree fingersare curled in. Itlooks like you'remaking the gesture forthree.",True,False,1.873,3.127,False,True,What hand gesture am I making?,0,4.728
+latency_qa,latency,q0,The capital of France is Paris.,True,True,1.847,2.821,False,True,What is the capital of France?,0,4.632
+latency_qa,latency,q1,There are seven days in aweek.,True,True,2.182,2.66,False,True,How many days are there in a week?,0,15.296
+latency_qa,latency,q2,You get green when you mix blueand yellow.,True,True,1.614,2.056,False,True,What color do you get when you mix blue and yellow?,0,26.92
+latency_qa,latency,q3,Two plus three is five.,True,True,2.206,2.67,False,True,What is two plus three?,0,37.296
+latency_qa,latency,q4,Mars is theplanet known asthe Red Planet.,True,True,0.961,1.379,False,True,Which planet is known as the red planet?,0,48.44
+latency_qa,latency,q5,Bees make honey.,True,True,2.887,3.467,False,True,What do bees make?,0,58.528
+latency_qa,latency,q6,A spiderhas eight legs.,True,True,0.884,1.251,False,True,How many legs does a spider have?,0,69.448
+latency_qa,latency,q7,The opposite of hotis cold.,True,True,1.49,1.913,False,True,What is the opposite of hot?,0,79.952
+negative_00,negative,neg,You are holding asmartphone.,True,False,1.363,2.437,False,True,What am I holding in my hand right now?,0,5.048
+negative_01,negative,neg,You're holding a phone.,True,False,1.454,2.504,False,True,What am I holding in my hand right now?,0,5.048
+negative_02,negative,neg,You are holding a smartphone.,True,False,1.395,2.38,False,True,What am I holding in my hand right now?,0,5.048
+negative_03,negative,neg,"You are holding a plate witha dish that lookslike a meatloaf ora savory breaditem topped withgravy, onions,and herbs.",True,False,1.423,2.422,False,True,What am I holding in my hand right now?,0,5.048
+persona_concierge,persona,p0,"Hi there, I'm Maya from the GrandHarbor Hotel.How may I help you today?",True,True,1.257,2.089,False,True,"Hi there, who am I talking to?",0,5.272
+persona_concierge,persona,p1,This is the Grand Harbor Hotel.,True,True,1.845,2.228,False,True,Which hotel is this?,0,16.552
+persona_concierge,persona,p2,"As a hotel concierge, I can only provideyou with information aboutthe hotel.",True,True,2.729,3.303,False,True,What do you think about the upcoming presidential election?,0,29.688
+persona_concierge,persona,p3,Check out is usually11am.,True,True,1.602,1.966,False,True,Okay. What time is checkout usually?,0,42.792
+vision_00,vision,see,"In front of me, there's abaseball player. He's holding a batand seems readyto swing. Abaseball is inthe air near him.He's wearing adark green jersey withsome yellow",True,True,1.334,2.356,False,True,What can you see in front of you right now?,0,6.176
+vision_01,vision,see,"I see a man loadingluggage intoa luggagecart. Anotherman is doingthe same inthe background. Thereare several bagsnear a whitecar, and",True,True,1.226,2.311,False,True,What can you see in front of you right now?,0,6.176
+vision_02,vision,see,"In front of me, there's asmall red train onindoor tracks. Itlooks like aride for kids. There'sa group of children sittingin it, allfacing forward.They're sittingin a row, with",True,True,1.343,2.153,False,True,What can you see in front of you right now?,0,6.176
+vision_03,vision,see,I see a group of people sittingaround a table withlaptops in frontof them. It lookslike they might be working orcollaborating on something.Theroom has a cozy feelwith warm lightingand some green,True,True,1.364,2.351,False,True,What can you see in front of you right now?,0,6.176
+vision_04,vision,see,"In front of me, there's abeach scene. Youcan see waves rollingin from the ocean. Aman is lyingin the sand wearing awhite shirt and darkshorts. Nearby,there's a colorfulkite tail with",True,True,1.382,1.862,False,True,What can you see in front of you right now?,0,6.176
+vision_05,vision,see,There is a photo of ayoung man. He hassome long hair andis wearing a light yellowshirt with a blackstriped tie.He appearsto be in a dimly litindoor space.,True,True,1.564,3.235,False,True,What can you see in front of you right now?,0,6.176
+vision_06,vision,see,"I see a group of people gatheredaround a large stainlesssteel appliance, whichlooks like a commercial fridgeor freezer.There’s abig pot onthe counter in front of it, andsome people are wearingcamouflage uniforms,",True,True,1.35,2.064,False,True,What can you see in front of you right now?,0,6.176
+vision_07,vision,see,"In front of me, there's aslice of layered cake withwhite frosting anda tall glass ofchocolate shake toppedwith whipped cream. They'reon a dark table,with a glass of waterto the side. Itlooks like someone",True,True,1.333,2.424,False,True,What can you see in front of you right now?,0,6.176

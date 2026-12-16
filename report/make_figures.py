@@ -85,15 +85,27 @@ def fig_decision_compute():
         for f in d["frames"]:
             if f.get("ok") and f.get("ms_total"):
                 (speak if f.get("is_speak") else listen).append(f["ms_total"])
-    fig, ax = S.axes(S.HALF, 1.7, l=0.42, b=0.36)
-    bins = [i * 25 for i in range(0, 41)]
-    ax.hist(listen, bins=bins, color=S.GROUPS_SAT[1], alpha=0.75, label=f"listen ({len(listen)})")
-    ax.hist(speak, bins=bins, color=S.GROUPS_SAT[0], alpha=0.65, label=f"speak ({len(speak)})")
-    ax.axvline(1000, color=S.INK, lw=0.6, ls=(0, (2, 2)))
-    ax.text(985, ax.get_ylim()[1] * 0.92, "1 s chunk\nbudget", ha="right", va="top", fontsize=S.FS - 1.5, color=S.MUTED)
-    ax.set_xlabel("Model step per 1 s chunk (ms)")
-    ax.set_ylabel("Chunks")
-    ax.legend(loc="center right")
+    # two rows on one time axis (no translucent overlap); the budget line is labelled at its foot
+    w, h = S.HALF, 1.7
+    fig = plt.figure(figsize=(w, h))
+    bins = [i * 25 for i in range(0, 47)]
+    rows = ((listen, S.GROUPS_SAT[1], "listening"), (speak, S.GROUPS_SAT[0], "speaking"))
+    for i, (v, col, lab) in enumerate(rows):
+        ax = fig.add_axes([0.42 / w, (1.06 - i * 0.70) / h, (w - 0.48) / w, 0.60 / h])
+        ax.hist(v, bins=bins, color=col)
+        ax.axvline(1000, color=S.INK, lw=0.6, ls=(0, (2, 2)))
+        ax.set_xlim(0, 1150)
+        ax.set_ylim(0, 150)
+        ax.set_yticks([0, 50, 100, 150])
+        ax.text(0.36, 0.92, f"{lab} ({len(v)} chunks)", transform=ax.transAxes, ha="left", va="top",
+                fontsize=S.FS - 0.5, color=col, fontweight="bold")
+        if i == 0:
+            ax.set_xticklabels([])
+            ax.text(985, 75, "1 s budget", ha="right", va="center", fontsize=S.FS - 0.5, color=S.MUTED)
+        else:
+            ax.set_xlabel("Model step per 1 s chunk (ms)")
+        S.mono(ax)
+    fig.text(0.035, (0.36 + 1.30 / 2) / h, "Chunks", rotation=90, ha="center", va="center", fontsize=S.FS)
     S.save(fig, "fig2a_decision_compute.png", OUT)
     q = lambda v, p: sorted(v)[int(p * (len(v) - 1))]
     return {"listen_n": len(listen), "speak_n": len(speak), "listen_p50": q(listen, .5), "listen_p95": q(listen, .95),
@@ -105,45 +117,65 @@ def fig_turn_length():
     for c in clips:
         if c["speech_s_per_turn"]:
             by.setdefault(c["suite"], []).append(float(c["speech_s_per_turn"]))
-    keys = ["persona", "latency", "interrupt", "negative", "gesture", "memory", "vision", "pause", "change"]
-    keys = [k for k in keys if k in by]
+    keys = sorted(by, key=lambda k: st.mean(by[k]))
     fig, ax = S.axes(S.HALF, 1.7, l=0.95, b=0.36)
     vals = [st.mean(by[k]) for k in keys]
-    cols = [S.BLUE if k == "persona" else S.LIGHT for k in keys]
+    # blue: the one suite whose prompt asked for short answers; red: default prompt (the finding is the long turns)
+    cols = [S.BLUE if k == "persona" else S.RED for k in keys]
     ax.barh(range(len(keys)), vals, color=cols, height=0.62)
     for i, v in enumerate(vals):
-        ax.text(v + 0.3, i, f"{v:.1f}", va="center", fontsize=S.FS - 1, family=S.MONO)
+        ax.text(v + 0.3, i, f"{v:.1f}", va="center", fontsize=S.FS - 0.5, family=S.MONO)
+    ax.text(19.9, 1.0, "asked to be brief", ha="right", va="center", fontsize=S.FS - 0.5, color=S.BLUE)
+    ax.text(19.9, 0.0, "default prompt", ha="right", va="center", fontsize=S.FS - 0.5, color=S.RED)
     ax.set_yticks(range(len(keys)), [SUITE_LABEL[k] for k in keys])
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Model speech per turn (s)")
     ax.set_xlim(0, 20)
+    for t in ax.get_xticklabels():
+        t.set_fontfamily(S.MONO)
     S.save(fig, "fig2b_turn_length.png", OUT)
-    return {k: round(st.mean(by[k]), 1) for k in keys}
+    return {k: round(st.mean(by[k]), 1) for k in ["persona", "latency", "interrupt", "negative", "gesture", "memory",
+                                                  "vision", "pause", "change"] if k in by}
 
 
 def fig_memory():
     a = json.load(open(RES / "clips_q4_k_m" / "memory_3turns_c4096.json"))
     b = json.load(open(RES / "clips_q4_k_m_c16k" / "memory_3turns_c16k.json"))
-    fig, ax = S.axes(S.FULL, 1.75, l=0.55, b=0.36, r=0.1)
+    fig, ax = S.axes(S.FULL, 2.0, l=0.55, b=0.36, r=0.1)
+    F7 = S.FS - 0.5
     for d, col, lab in ((a, S.RED, "context 4,096 (default)"), (b, S.BLUE, "context 16,384")):
         t = [f["t_push_ms"] / 1000 for f in d["frames"]]
         n = [f["n_past_after"] for f in d["frames"]]
         ax.plot(t, n, color=col, lw=1.0, label=lab, marker="o", ms=1.6)
+    ta = [f["t_push_ms"] / 1000 for f in a["frames"]]
+    na = [f["n_past_after"] for f in a["frames"]]
+    drops = [(ta[i], na[i]) for i in range(1, len(na)) if na[i] < na[i - 1]]  # the runtime discarded old tokens here
     ax.axvspan(3.0, 7.32, color=S.BAND, zorder=0)
-    ax.text(5.16, 4250, "name and colour\ngiven", ha="center", va="top", fontsize=S.FS - 1.5, color=S.MUTED)
+    ax.text(7.8, 4850, "name and colour given", ha="left", va="top", fontsize=F7, color=S.MUTED)
     ax.axvspan(41.8, 44.26, color=S.BODY, zorder=0)
-    ax.text(41.3, 4250, "recall question", ha="right", va="top", fontsize=S.FS - 1.5, color=S.MUTED)
-    ax.annotate("“Your name is Priestess, and your\nfavorite color is blue!”", xy=(46.5, 2200), xytext=(28, 600),
-                fontsize=S.FS - 1.5, color=S.RED, arrowprops=dict(arrowstyle="-", color=S.RED, lw=0.5))
-    ax.annotate("“I remember you're Priya and\nyour favorite color is teal.”", xy=(46.5, 3950), xytext=(23.5, 3750),
-                fontsize=S.FS - 1.5, color=S.BLUE, arrowprops=dict(arrowstyle="-", color=S.BLUE, lw=0.5))
-    ax.set_ylim(0, 4300)
+    ax.text(41.3, 4850, "recall question", ha="right", va="top", fontsize=F7, color=S.MUTED)
+    for k, (x, y) in enumerate(drops):
+        ax.annotate("old tokens deleted" if k == 0 else "", xy=(x, y - 60), xytext=(28, 1560), ha="center",
+                    va="top", fontsize=F7, color=S.RED, arrowprops=dict(arrowstyle="-", color=S.RED, lw=S.HAIR_LW,
+                                                                        shrinkA=1, shrinkB=1))
+        if k:
+            ax.annotate("", xy=(x, y - 20), xytext=(32.2, 1440), arrowprops=dict(arrowstyle="-", color=S.RED,
+                                                                              lw=S.HAIR_LW, shrinkA=0, shrinkB=1))
+    ax.annotate("“Your name is Priestess, and your\nfavorite color is blue!”", xy=(48.3, na[-1] - 90),
+                xytext=(41.0, 400), ha="right", va="center", fontsize=F7, color=S.RED,
+                arrowprops=dict(arrowstyle="-", color=S.RED, lw=S.HAIR_LW, shrinkB=1))
+    ax.annotate("“I remember you're Priya and\nyour favorite color is teal.”", xy=(48.3, 4060), xytext=(39.6, 4080),
+                ha="right", va="center", fontsize=F7, color=S.BLUE,
+                arrowprops=dict(arrowstyle="-", color=S.BLUE, lw=S.HAIR_LW, shrinkB=1))
+    ax.set_ylim(0, 4900)
     ax.set_xlim(0, 51)
     ax.set_xlabel("Time in session (s)")
     ax.set_ylabel("Tokens in context")
-    ax.legend(loc="upper left", bbox_to_anchor=(0.0, 0.86))
+    ax.legend(loc="upper left", bbox_to_anchor=(0.14, 0.88), fontsize=F7)
+    S.mono(ax)
     S.save(fig, "fig3_memory_context.png", OUT)
+    print("discard events (s, tokens):", drops)
 
 
 def fig_external():
@@ -213,6 +245,121 @@ def fig_inputs():
     S.save(fig, "fig0_inputs_hero.png", OUT)
 
 
+def fig_baselines():
+    """Comparison with baselines: (a) published VideoFDB scores by dimension, (b) 4-bit against 8-bit weights here."""
+    # (a) docs/03_external_evidence.md (VideoFDB, audio + video input): fluency, conversation flow, visual grounding
+    rows = [("Human reference", 4.16, 4.20, 4.24), ("MiniCPM-o 4.5", 3.03, 3.54, 3.63),
+            ("Gemini 2.5 Flash Native", 3.33, 2.81, 3.37), ("Gemini 3.1 Flash Live", 3.15, 2.20, 3.16),
+            ("gpt-realtime", 2.72, 2.50, 3.02), ("gpt-realtime-mini", 2.91, 2.37, 2.90),
+            ("VITA-1.5", 1.19, 1.57, 2.53), ("MiniOmni2", 0.65, 1.37, 1.54)]
+    dims = [("fluency", S.GROUPS_SAT[5]), ("conversation flow", S.GROUPS_SAT[4]), ("visual grounding", S.GROUPS_SAT[6])]
+    # (b) findings_log F24: same 24 clips with 4-bit and 8-bit weights (correct, n)
+    acc = [("Scene description", (8, 8), (8, 8)), ("Spoken Q&A", (8, 8), (8, 8)), ("Persona prompt", (4, 4), (4, 4)),
+           ("Hand gesture", (7, 10), (7, 10)), ("Absent person", (0, 4), (0, 4))]
+    wait, mem, cascade = (2.2, 2.4), (10.7, 14.0), (2.8, 3.5)
+    C4, C8 = S.BLUE, S.GROUPS[1]
+    W, H, F7 = S.FULL, 2.62, S.FS - 0.5
+    fig = plt.figure(figsize=(W, H))
+    bg = fig.add_axes([0, 0, 1, 1]); bg.set_xlim(0, W); bg.set_ylim(0, H); bg.axis("off")
+
+    def heading(x, letter, text):
+        bg.text(x, H - 0.13, letter, fontsize=9, fontweight="bold", va="center")
+        bg.text(x + 0.16, H - 0.135, text, fontsize=7, family=S.MONO, style="italic", color=S.MUTED, va="center")
+
+    heading(0.04, "a", "PUBLISHED VIDEOFDB SCORES")
+    ax = fig.add_axes([1.30 / W, 0.36 / H, 1.95 / W, 1.86 / H], zorder=0)
+    bg.set_zorder(5)
+    n = len(rows)
+    for i, (name, *v) in enumerate(rows):
+        y = n - 1 - i
+        for j, (val, (lab, col)) in enumerate(zip(v, dims)):
+            ax.barh(y + 0.26 - j * 0.26, val, height=0.24, color=col)
+        me = name.startswith("MiniCPM")
+        bg.text(1.24, 0.36 + 1.86 * (y + 0.5) / n, name, ha="right", va="center", fontsize=S.FS if me else F7,
+                color=S.BLUE if me else S.INK, fontweight="bold" if me else "normal")
+    ax.set_ylim(-0.5, n - 0.5); ax.set_xlim(0, 5); ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.grid(axis="x", color=S.LIGHT, lw=S.HAIR_LW); ax.set_axisbelow(True)
+    ax.set_xlabel("Score (0–5)")
+    S.mono(ax)
+    for j, (lab, col) in enumerate(dims):  # legend above the axes, one mark per series
+        bg.add_patch(plt.Rectangle((2.42, 0.71 - j * 0.125), 0.09, 0.06, fc=col, lw=0))
+    # legend labels sit in the free band right of the bars
+    for j, (lab, col) in enumerate(dims):
+        bg.text(2.54, 0.74 - j * 0.125, lab, fontsize=F7, va="center", color=S.MUTED)
+    bg.plot([3.42, 3.42], [0.10, H - 0.06], color=S.LIGHT, lw=0.45)
+
+    heading(3.50, "b", "MEASURED HERE: 4-BIT, 8-BIT")
+    X0, XW = 4.40, 0.62
+    a1 = fig.add_axes([X0 / W, 1.24 / H, XW / W, 1.06 / H], zorder=0)
+    m = len(acc)
+    for i, (name, q4, q8) in enumerate(acc):
+        y = m - 1 - i
+        for k, ((c, t), col) in enumerate(((q4, C4), (q8, C8))):
+            yy = y + 0.19 - k * 0.38
+            a1.barh(yy, 100 * c / t, height=0.34, color=col)
+            a1.text(100 * c / t + 4, yy, f"{c}/{t}", va="center", fontsize=F7, family=S.MONO,
+                    color=S.RED if c == 0 else S.INK)
+        bg.text(X0 - 0.06, 1.24 + 1.06 * (y + 0.5) / m, name, ha="right", va="center", fontsize=F7)
+    a1.set_xlim(0, 100); a1.set_ylim(-0.5, m - 0.5); a1.set_yticks([]); a1.set_xticks([0, 50, 100], ["0", "50", "100%"])
+    a1.spines["left"].set_visible(False)
+    S.mono(a1)
+    ya = 1.24 + 1.06 * 0.5 / m
+    bg.add_patch(plt.Rectangle((4.82, ya + 0.015), 0.09, 0.06, fc=C4, lw=0)); bg.text(4.94, ya + 0.045, "4-bit", fontsize=F7, va="center")
+    bg.add_patch(plt.Rectangle((4.82, ya - 0.075), 0.09, 0.06, fc=C8, lw=0)); bg.text(4.94, ya - 0.045, "8-bit", fontsize=F7, va="center")
+
+    def pair(y0, lab, vals, xmax, unit, band=None):
+        a = fig.add_axes([X0 / W, y0 / H, XW / W, 0.24 / H])
+        if band:
+            a.axvspan(*band, color=S.BAND, zorder=0)
+        for k, (v, col) in enumerate(zip(vals, (C4, C8))):
+            a.barh(1 - k, v, height=0.8, color=col, zorder=2)
+            a.text(xmax * 1.04, 1 - k, f"{v:.1f} {unit}", va="center", fontsize=F7, family=S.MONO, clip_on=False)
+        a.set_xlim(0, xmax); a.set_ylim(-0.5, 1.5); a.set_yticks([]); a.set_xticks([])
+        a.spines["left"].set_visible(False)
+        bg.text(X0 - 0.06, y0 + 0.12, lab, ha="right", va="center", fontsize=F7)
+
+    pair(0.70, "Median wait", wait, 3.5, "s", band=cascade)
+    pair(0.16, "Peak GPU memory", mem, 16, "GB")
+    bg.text(5.46, 0.565, "grey: cascades 2.8–3.5 s (published)", ha="right", va="center",
+            fontsize=F7, color=S.MUTED)
+    S.save(fig, "fig4_baselines.png", OUT)
+
+
+def fig_absent():
+    """The four absent-person frames with the answer of the 4-bit and of the 8-bit weights."""
+    import textwrap
+    from PIL import Image
+    CH = Path("C:/livex_minicpm/chunks")
+    # answers from q4_full_utterances.csv and q8_subset_utterances.csv (word joins of the streamed text repaired)
+    cells = [("negative_00", "It seems like you're holding a smartphone or another small device. ...",
+              "You are holding a smartphone."),
+             ("negative_01", "You're holding a camera.", "You're holding a phone."),
+             ("negative_02", "You are holding a smartphone.", "You are holding a smartphone."),
+             ("negative_03", "You are holding a plate of food. ... It looks delicious!",
+              "You are holding a plate with a dish that looks like a meatloaf ...")]
+    W, F7, LH, gap = S.FULL, S.FS - 0.5, 0.118, 0.08
+    iw = (W - 3 * gap) / 4
+    ih = iw * 0.75
+    H = ih + 0.03 + 0.06 + LH * 6 + 0.07
+    fig = plt.figure(figsize=(W, H))
+    bg = fig.add_axes([0, 0, 1, 1]); bg.set_xlim(0, W); bg.set_ylim(0, H); bg.axis("off")
+    y_img = H - 0.03 - ih
+    for k, (clip, a4, a8) in enumerate(cells):
+        x0 = k * (iw + gap)
+        ax = fig.add_axes([(x0 + 0.01) / W, y_img / H, (iw - 0.02) / W, ih / H])
+        ax.imshow(Image.open(CH / clip / f"{clip}_0005.jpg"), aspect="auto")
+        ax.set_xticks([]); ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_visible(True); s.set_color(S.RED); s.set_linewidth(1.2)
+        l4 = textwrap.wrap("4-bit: " + a4, 27)
+        l8 = textwrap.wrap("8-bit: " + a8, 27)
+        y = y_img - 0.06
+        bg.text(x0, y, "\n".join(l4), va="top", ha="left", fontsize=F7, color=S.RED, linespacing=1.12)
+        bg.text(x0, y - LH * 3 - 0.05, "\n".join(l8), va="top", ha="left", fontsize=F7, color=S.RED, linespacing=1.12)
+    S.save(fig, "fig5_absent_person.png", OUT)
+
+
 if __name__ == "__main__":
     fig_inputs()
     fig_accuracy_latency()
@@ -220,5 +367,7 @@ if __name__ == "__main__":
     tl = fig_turn_length()
     fig_memory()
     fig_external()
+    fig_baselines()
+    fig_absent()
     json.dump({"decision_compute_ms": dc, "speech_s_per_turn": tl}, open(OUT / "figure_stats.json", "w"), indent=1)
     print(json.dumps({"decision_compute_ms": dc, "speech_s_per_turn": tl}, indent=1))

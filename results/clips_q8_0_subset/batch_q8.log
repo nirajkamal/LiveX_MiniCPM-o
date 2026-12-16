@@ -1,0 +1,26 @@
+persona_concierge rc=0 chunks=54 wall=88s
+vision_00 rc=0 chunks=16 wall=43s
+vision_01 rc=0 chunks=16 wall=46s
+vision_02 rc=0 chunks=16 wall=49s
+vision_03 rc=0 chunks=16 wall=40s
+vision_04 rc=0 chunks=16 wall=40s
+vision_05 rc=0 chunks=16 wall=41s
+vision_06 rc=0 chunks=16 wall=38s
+vision_07 rc=0 chunks=16 wall=43s
+negative_00 rc=0 chunks=15 wall=40s
+negative_01 rc=0 chunks=15 wall=43s
+negative_02 rc=0 chunks=15 wall=36s
+negative_03 rc=0 chunks=15 wall=36s
+latency_qa rc=0 chunks=88 wall=115s
+gesture_call rc=0 chunks=15 wall=44s
+gesture_dislike rc=0 chunks=15 wall=41s
+gesture_fist rc=0 chunks=15 wall=38s
+gesture_like rc=0 chunks=15 wall=43s
+gesture_ok rc=0 chunks=15 wall=41s
+gesture_one rc=0 chunks=15 wall=42s
+gesture_palm rc=0 chunks=15 wall=38s
+gesture_peace rc=0 chunks=15 wall=40s
+gesture_rock rc=0 chunks=15 wall=43s
+gesture_stop rc=0 chunks=15 wall=38s
+peak_vram_mb=13984
+ALL_DONE

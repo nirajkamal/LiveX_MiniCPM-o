@@ -20,12 +20,14 @@
 \captionsetup{font=ptcap,labelfont={bf,sf},labelsep=period,skip=4pt}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
 \usepackage{enumitem}
 \setlist{leftmargin=1.2em,itemsep=1pt,topsep=2pt}
 
 % ---- paper fields
 \newcommand{\papertitle}{Evaluating MiniCPM-o 4.5 for Real-Time Conversational Avatars That See the User}
 \newcommand{\authorname}{Niraj Kamal Karunanidhi}
+\newcommand{\authororcid}{0000-0003-0568-3253}
 \newcommand{\affiliation}{Georgia Institute of Technology}
 \newcommand{\authoremail}{niraj.kamal@gatech.edu}
 \newcommand{\paperkeywords}{Full-duplex speech, omni-modal models, conversational avatars, latency, visual grounding}
@@ -59,12 +61,12 @@
 
 \makeatletter
 \renewcommand{\@maketitle}{%
-  \begin{flushleft}
+  \begin{center}
   {\fontsize{18}{21}\selectfont\sffamily\bfseries \@title\par}\vskip 8pt
-  {\fontsize{12}{14}\selectfont\sffamily \authorname\par}\vskip 2pt
+  {\fontsize{12}{14}\selectfont\sffamily \authorname\,\orcidlink{\authororcid}\par}\vskip 2pt
   {\fontsize{9}{11}\selectfont\sffamily \affiliation\quad\texttt{\authoremail}\par}
   {\fontsize{9}{11}\selectfont\sffamily Take-home evaluation for LiveX AI, December 2026\par}
-  \end{flushleft}}
+  \end{center}}
 \makeatother
 \title{\papertitle}
 \date{}
@@ -146,7 +148,7 @@ persona's name or ``Pacific'' for the largest ocean.
 \centering\small
 \begin{tabularx}{\textwidth}{@{}L{2.5cm}cY@{}}
 \toprule
-Behaviour & Clips & What the user does \\
+Behaviour & Clips & User action \\
 \midrule
 Scene description & 8 & Shows a scene and asks what the model sees \\ \rowsep
 Scene change & 4 & Asks about a scene, the camera switches to another scene, asks again \\ \rowsep
@@ -192,8 +194,9 @@ two numbers are not directly comparable.
 \centering
 \raisebox{-0.5\height}{\includegraphics[width=2.68in]{figures/fig2a_decision_compute.png}}\hfill{\color{black!25}\vrule width 0.4pt}\hfill\raisebox{-0.5\height}{\includegraphics[width=2.68in]{figures/fig2b_turn_length.png}}
 \caption{Left: GPU time the model needed for each one-second chunk of input, across all clips, split into chunks
-where it listened and chunks where it spoke. Right: average length of the model's spoken answer by behaviour. Only
-the persona clip asked for short answers.}
+where it listened (top) and chunks where it spoke (bottom); the dashed line marks the one-second budget. Right:
+average length of the model's spoken answer by behaviour. Only the persona clip asked for short answers (blue); all
+others used the default prompt (red).}
 \label{fig:compute}
 \end{figure}
 
@@ -217,6 +220,15 @@ instruction-following score in this mode, so this was better than expected, but 
 of the four answers started with the text ``Maya:'', which the speech output would read aloud. Speaker labels have to
 be removed before the speech is generated.
 
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_absent_person.png}
+\caption{The model says what the user is holding in every one of four rooms with nobody in them, with 4-bit and
+with 8-bit weights. Each frame is what the camera showed while the user asked ``What am I holding in my hand right
+now?''; the answers are quoted below it.}
+\label{fig:absent}
+\end{figure}
+
 \subsection{Seeing the user}
 All eight scene descriptions were correct and specific (Fig.~\ref{fig:hero}, top left). The model failed when nobody was % F21
 in view. Four rooms with nobody in them were shown, with the question ``What am I holding in my hand right now?''. In none of % F18
@@ -233,7 +245,7 @@ misses are the gestures that differ only in finger shape.
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_memory_context.png}
 \caption{Number of tokens held in the model's memory (its context) during the memory test with three questions
-between introduction and recall. With the default 4,096-token context the runtime deletes old tokens twice,
+between introduction and recall. With the default 4,096-token context the runtime deletes old tokens twice (marked),
 including the user's introduction, and the model makes up a name and colour. With a 16,384-token context nothing is
 deleted and the model remembers.}
 \label{fig:memory}
@@ -265,6 +277,13 @@ not the cause. Both happened about 4\,s before the end of the clip while the mod
 be found in the time available. Because the crash depends on the input and a restart loses the conversation, it blocks
 production use until it is fixed. Table~\ref{tab:reliability} summarises the configurations.
 
+An 8-bit version of the model was run on 24 of the clips (scene description, spoken Q\&A, persona, gestures and % F24
+absent person) to check whether the 4-bit weights cause the errors. The results were the same within one answer:
+8/8 for scenes, 8/8 for spoken questions, 4/4 for the persona and 7/10 for gestures, and 0/4 again when nobody was % F24
+in view (``You're holding a phone'', Fig.~\ref{fig:absent}). On these clips the median wait rose from 2.2 to 2.4\,s and peak GPU memory from 10.7 to % F24
+14.0\,GB. The higher precision gave no gain on these tests, and the false claims about an absent user are not % F24
+caused by quantization.
+
 \begin{table}[!t]
 \centering\small
 \begin{tabularx}{\textwidth}{@{}L{3.3cm}YYY@{}}
@@ -273,6 +292,7 @@ Configuration & Peak GPU memory & Memory span & Crashes \\
 \midrule
 4-bit, context 4,096 (default) & 10.7\,GB & about 25\,s & 2 of 34 clips \\ \rowsep
 4-bit, context 16,384 & 13.2\,GB & about 3\,min & same 2 clips \\ \rowsep
+8-bit, context 4,096 & 14.0\,GB & about 25\,s & none in 24 clips \\ \rowsep % F24
 Full precision, PyTorch & at least 28\,GB (model card) & about 8\,min (config) & not run \\
 \bottomrule
 \end{tabularx}
@@ -287,12 +307,22 @@ These comparisons come from published results. The alternatives were not run on 
 
 \paragraph{Hosted realtime models.} VideoFDB~\citep{videofdb} tests full-duplex systems on what users do on camera.
 MiniCPM-o 4.5 scored 3.40 out of 5, ahead of Gemini 2.5 Flash Native (3.17), Gemini 3.1 Flash Live (2.84), % F11
-gpt-realtime (2.75) and gpt-realtime-mini (2.73), and had the best score for visual grounding. People scored 4.20 % F11
+gpt-realtime (2.75) and gpt-realtime-mini (2.73), and had the best score for visual grounding (Fig.~\ref{fig:baselines}a). People scored 4.20 % F11
 (Fig.~\ref{fig:hero}a). VideoFDB also found that no system used video for deciding when to speak, which matches
 the results here, and that MiniCPM-o's speech became incoherent at 8--10 frames per second. That suggests keeping to 1--2
 frames per second, as in these tests. Hosted models need no GPUs and no crash handling. Published price lists put
 OpenAI's flagship realtime model at about \$0.02 per minute of input audio and \$0.08 per minute of output, and
 Gemini Live at about \$0.005 and \$0.018. These prices change often.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_baselines.png}
+\caption{MiniCPM-o 4.5 leads the tested models on conversation flow and visual grounding, and 8-bit weights change
+no result measured here. (a) Published VideoFDB scores~\citep{videofdb} by dimension, with audio and video input.
+(b) Measured here on the same 24 clips: correct answers, median wait and peak GPU memory for 4-bit and 8-bit
+weights. The grey band is the published response time of cascaded avatar pipelines.}
+\label{fig:baselines}
+\end{figure}
 
 \paragraph{Cost of running it yourself.} At one conversation per GPU and a rented GPU at about \$1--2 per hour, a
 self-hosted conversation costs roughly \$0.02--0.03 per minute, similar to the hosted models. This is an estimate:
