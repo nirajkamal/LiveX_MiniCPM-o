@@ -1,0 +1,22 @@
+{
+ "decision_compute_ms": {
+  "listen_n": 391,
+  "speak_n": 334,
+  "listen_p50": 224.371,
+  "listen_p95": 608.403,
+  "speak_p50": 343.068,
+  "speak_p95": 533.612,
+  "max": 1116.125
+ },
+ "speech_s_per_turn": {
+  "persona": 3.8,
+  "latency": 2.2,
+  "interrupt": 5.0,
+  "negative": 5.6,
+  "gesture": 5.8,
+  "memory": 8.0,
+  "vision": 9.8,
+  "pause": 13.8,
+  "change": 17.0
+ }
+}

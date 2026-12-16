@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.263, "t_done_ms": 638.597, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 637.588, "ms_total": 637.762, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.931, "t_done_ms": 1240.366, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 239.148, "ms_total": 239.367, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.908, "t_done_ms": 2244.977, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 243.755, "ms_total": 244.012, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.386, "t_done_ms": 3260.669, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 259.813, "ms_total": 260.222, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.492, "t_done_ms": 4454.716, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 453.892, "ms_total": 454.110, "n_past_after": 485, "text_len": 31, "text": "You're making a peace sign with"},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.457, "t_done_ms": 5434.117, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 433.399, "ms_total": 433.593, "n_past_after": 569, "text_len": 10, "text": "your hand."},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.428, "t_done_ms": 6202.510, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 201.811, "ms_total": 202.032, "n_past_after": 648, "text_len": 0, "text": ""},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.437, "t_done_ms": 7201.324, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 200.650, "ms_total": 200.809, "n_past_after": 727, "text_len": 0, "text": ""},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.407, "t_done_ms": 8218.469, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 217.710, "ms_total": 217.966, "n_past_after": 806, "text_len": 0, "text": ""},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.440, "t_done_ms": 9205.653, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 204.944, "ms_total": 205.139, "n_past_after": 885, "text_len": 0, "text": ""},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.456, "t_done_ms": 10201.298, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 200.488, "ms_total": 200.738, "n_past_after": 964, "text_len": 0, "text": ""},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.457, "t_done_ms": 11228.975, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 228.155, "ms_total": 228.416, "n_past_after": 1043, "text_len": 0, "text": ""},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.327, "t_done_ms": 12306.283, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 305.678, "ms_total": 305.883, "n_past_after": 1122, "text_len": 0, "text": ""},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.445, "t_done_ms": 13091.662, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 90.902, "ms_total": 91.145, "n_past_after": 1135, "text_len": 0, "text": ""},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.373, "t_done_ms": 14081.948, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 81.194, "ms_total": 81.400, "n_past_after": 1148, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 5496.335, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 5953.469, "n_samples": 29760, "sample_rate": 24000, "duration_s": 1.2400, "is_final": true, "audio_turn_id": 0}
+  ]
+}

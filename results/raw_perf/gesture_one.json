@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.136, "t_done_ms": 716.068, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 715.268, "ms_total": 715.390, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.212, "t_done_ms": 1244.368, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 243.917, "ms_total": 244.076, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.197, "t_done_ms": 2212.160, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 211.649, "ms_total": 211.828, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.418, "t_done_ms": 3229.791, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 229.016, "ms_total": 229.298, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.396, "t_done_ms": 4230.036, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 227.222, "ms_total": 227.386, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.296, "t_done_ms": 5411.779, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 411.259, "ms_total": 411.426, "n_past_after": 563, "text_len": 28, "text": "You're holding up your index"},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6001.989, "t_done_ms": 6444.953, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 442.561, "ms_total": 442.739, "n_past_after": 646, "text_len": 10, "text": "finger. It"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7001.691, "t_done_ms": 7297.917, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 295.919, "ms_total": 296.141, "n_past_after": 728, "text_len": 13, "text": "usually means"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.856, "t_done_ms": 8335.416, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 334.214, "ms_total": 334.482, "n_past_after": 812, "text_len": 18, "text": "you're thinking of"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9001.078, "t_done_ms": 9318.930, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 317.473, "ms_total": 317.627, "n_past_after": 895, "text_len": 13, "text": "number one or"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.840, "t_done_ms": 10397.032, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 395.785, "ms_total": 396.115, "n_past_after": 981, "text_len": 24, "text": "wanting to get someone's"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.712, "t_done_ms": 11340.245, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 339.157, "ms_total": 339.448, "n_past_after": 1065, "text_len": 15, "text": "attention. It's"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.695, "t_done_ms": 12364.008, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 362.832, "ms_total": 363.187, "n_past_after": 1150, "text_len": 20, "text": "a very clear signal."},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.359, "t_done_ms": 13134.115, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 133.358, "ms_total": 133.689, "n_past_after": 1165, "text_len": 0, "text": ""},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.286, "t_done_ms": 14089.696, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 88.977, "ms_total": 89.328, "n_past_after": 1178, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 6505.341, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6946.170, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7661.184, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8676.211, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9655.003, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10773.003, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11688.786, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12710.069, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13470.388, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13705.678, "n_samples": 13440, "sample_rate": 24000, "duration_s": 0.5600, "is_final": true, "audio_turn_id": 0}
+  ]
+}

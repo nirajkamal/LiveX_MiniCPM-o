@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.394, "t_done_ms": 609.927, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 608.267, "ms_total": 608.445, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.555, "t_done_ms": 1271.218, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 270.291, "ms_total": 270.531, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.539, "t_done_ms": 2244.485, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 243.616, "ms_total": 243.835, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.504, "t_done_ms": 3219.671, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 218.948, "ms_total": 219.110, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.523, "t_done_ms": 4205.167, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 204.281, "ms_total": 204.534, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.521, "t_done_ms": 5194.277, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 193.526, "ms_total": 193.691, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6001.909, "t_done_ms": 6381.415, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 379.174, "ms_total": 379.406, "n_past_after": 642, "text_len": 24, "text": "There is a man wearing a"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7002.231, "t_done_ms": 7400.387, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 397.867, "ms_total": 398.036, "n_past_after": 725, "text_len": 19, "text": "light-colored shirt"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8001.852, "t_done_ms": 8417.349, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 415.201, "ms_total": 415.418, "n_past_after": 811, "text_len": 23, "text": "with a striped necktie."},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9001.686, "t_done_ms": 9312.518, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 310.467, "ms_total": 310.713, "n_past_after": 893, "text_len": 8, "text": "He looks"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.703, "t_done_ms": 10388.752, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 387.773, "ms_total": 387.935, "n_past_after": 978, "text_len": 24, "text": "like he is getting ready"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11001.286, "t_done_ms": 11346.255, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 344.071, "ms_total": 344.921, "n_past_after": 1062, "text_len": 13, "text": "for work. The"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.803, "t_done_ms": 12339.149, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 338.007, "ms_total": 338.248, "n_past_after": 1146, "text_len": 22, "text": "background is a little"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.863, "t_done_ms": 13383.021, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 381.875, "ms_total": 382.107, "n_past_after": 1231, "text_len": 17, "text": "dark, but you can"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.582, "t_done_ms": 14344.851, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 343.974, "ms_total": 344.182, "n_past_after": 1315, "text_len": 21, "text": "still see some lights"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.596, "t_done_ms": 15200.907, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 200.017, "ms_total": 200.234, "n_past_after": 1333, "text_len": 16, "text": "in the distance."}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7394.636, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7855.574, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8828.652, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9673.899, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10776.056, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11702.883, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12685.304, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13742.059, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14689.764, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15588.775, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

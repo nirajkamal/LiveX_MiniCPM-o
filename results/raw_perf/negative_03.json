@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.241, "t_done_ms": 660.494, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 659.838, "ms_total": 659.979, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.682, "t_done_ms": 1253.586, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 252.385, "ms_total": 252.820, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.284, "t_done_ms": 2236.359, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 235.750, "ms_total": 236.011, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.764, "t_done_ms": 3229.741, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 228.655, "ms_total": 228.869, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.644, "t_done_ms": 4266.264, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 265.322, "ms_total": 265.530, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.444, "t_done_ms": 5499.626, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 498.963, "ms_total": 499.129, "n_past_after": 565, "text_len": 32, "text": "You are holding a plate of food."},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.391, "t_done_ms": 6452.250, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 451.511, "ms_total": 451.748, "n_past_after": 650, "text_len": 23, "text": "It looks like some kind"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.858, "t_done_ms": 7326.053, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 324.913, "ms_total": 325.103, "n_past_after": 733, "text_len": 14, "text": "of sandwich or"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.752, "t_done_ms": 8323.859, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 322.846, "ms_total": 323.018, "n_past_after": 816, "text_len": 17, "text": "bread topped with"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9002.970, "t_done_ms": 9342.501, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 338.840, "ms_total": 339.468, "n_past_after": 899, "text_len": 9, "text": "sauce and"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.583, "t_done_ms": 10441.611, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 440.892, "ms_total": 440.983, "n_past_after": 984, "text_len": 22, "text": "pickled onions, served"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11002.324, "t_done_ms": 11328.018, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 323.964, "ms_total": 324.193, "n_past_after": 1067, "text_len": 10, "text": "on a white"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.439, "t_done_ms": 12346.567, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 345.829, "ms_total": 346.063, "n_past_after": 1151, "text_len": 14, "text": "dish. It looks"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.373, "t_done_ms": 13241.025, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 240.114, "ms_total": 240.556, "n_past_after": 1169, "text_len": 10, "text": "delicious!"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.445, "t_done_ms": 14080.759, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 79.675, "ms_total": 80.223, "n_past_after": 1182, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 6607.270, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6976.857, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7681.764, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8655.471, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9679.775, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10815.183, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11667.653, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12690.740, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13583.542, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13786.114, "n_samples": 12480, "sample_rate": 24000, "duration_s": 0.5200, "is_final": true, "audio_turn_id": 0}
+  ]
+}

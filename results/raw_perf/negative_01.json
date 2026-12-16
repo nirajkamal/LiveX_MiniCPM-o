@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.116, "t_done_ms": 729.234, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 728.294, "ms_total": 728.432, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.255, "t_done_ms": 1238.872, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 237.913, "ms_total": 238.544, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.395, "t_done_ms": 2205.107, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 204.093, "ms_total": 204.641, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.499, "t_done_ms": 3225.812, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 225.078, "ms_total": 225.257, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4001.585, "t_done_ms": 4208.443, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 206.259, "ms_total": 206.797, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5001.981, "t_done_ms": 5421.772, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 419.525, "ms_total": 419.723, "n_past_after": 563, "text_len": 24, "text": "You're holding a camera."},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.401, "t_done_ms": 6330.867, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 330.219, "ms_total": 330.381, "n_past_after": 644, "text_len": 0, "text": ""},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.457, "t_done_ms": 7202.344, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 201.590, "ms_total": 201.827, "n_past_after": 723, "text_len": 0, "text": ""},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.279, "t_done_ms": 8218.278, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 217.687, "ms_total": 217.933, "n_past_after": 802, "text_len": 0, "text": ""},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.356, "t_done_ms": 9197.974, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 197.301, "ms_total": 197.517, "n_past_after": 881, "text_len": 0, "text": ""},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.567, "t_done_ms": 10221.180, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 220.120, "ms_total": 220.526, "n_past_after": 960, "text_len": 0, "text": ""},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.302, "t_done_ms": 11192.410, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 191.901, "ms_total": 192.065, "n_past_after": 1039, "text_len": 0, "text": ""},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.271, "t_done_ms": 12230.160, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 229.214, "ms_total": 229.853, "n_past_after": 1118, "text_len": 0, "text": ""},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.260, "t_done_ms": 13091.682, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 91.060, "ms_total": 91.357, "n_past_after": 1131, "text_len": 0, "text": ""},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.229, "t_done_ms": 14072.885, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 72.387, "ms_total": 72.602, "n_past_after": 1144, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 6428.176, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6719.865, "n_samples": 16320, "sample_rate": 24000, "duration_s": 0.6800, "is_final": true, "audio_turn_id": 0}
+  ]
+}

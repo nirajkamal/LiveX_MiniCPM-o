@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.246, "t_done_ms": 662.720, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 661.444, "ms_total": 661.611, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1003.820, "t_done_ms": 1268.516, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 264.387, "ms_total": 264.600, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2005.552, "t_done_ms": 2238.537, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 232.707, "ms_total": 232.923, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3002.329, "t_done_ms": 3219.385, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 216.805, "ms_total": 216.986, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4006.402, "t_done_ms": 4221.944, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 215.220, "ms_total": 215.450, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5005.273, "t_done_ms": 5249.265, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 243.727, "ms_total": 243.902, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6003.956, "t_done_ms": 6427.078, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 422.695, "ms_total": 422.979, "n_past_after": 642, "text_len": 28, "text": "It seems like you're holding"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7001.653, "t_done_ms": 7366.083, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 363.870, "ms_total": 363.998, "n_past_after": 724, "text_len": 12, "text": "a smartphone"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8002.198, "t_done_ms": 8327.443, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 324.995, "ms_total": 325.185, "n_past_after": 807, "text_len": 16, "text": "or another small"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9001.768, "t_done_ms": 9327.407, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 325.276, "ms_total": 325.554, "n_past_after": 890, "text_len": 10, "text": "device. Is"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10001.256, "t_done_ms": 10279.214, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 277.658, "ms_total": 277.857, "n_past_after": 971, "text_len": 5, "text": "there"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.544, "t_done_ms": 11293.484, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 292.669, "ms_total": 292.818, "n_past_after": 1053, "text_len": 18, "text": "something specific"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.356, "t_done_ms": 12306.334, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 305.665, "ms_total": 305.874, "n_past_after": 1136, "text_len": 13, "text": "you need help"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.384, "t_done_ms": 13203.076, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 202.428, "ms_total": 202.603, "n_past_after": 1154, "text_len": 11, "text": "with on it?"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.359, "t_done_ms": 14133.872, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 133.178, "ms_total": 133.435, "n_past_after": 1169, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7361.186, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7832.927, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8739.303, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9696.316, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10667.616, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11644.026, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12662.608, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13541.170, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14528.952, "n_samples": 28800, "sample_rate": 24000, "duration_s": 1.2000, "is_final": true, "audio_turn_id": 0}
+  ]
+}

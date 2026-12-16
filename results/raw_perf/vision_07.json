@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.149, "t_done_ms": 1005.757, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 1002.230, "ms_total": 1002.666, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.211, "t_done_ms": 1235.834, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 229.997, "ms_total": 235.520, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.247, "t_done_ms": 2240.401, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 239.466, "ms_total": 239.732, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3002.392, "t_done_ms": 3239.766, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 236.920, "ms_total": 237.090, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.498, "t_done_ms": 4222.869, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 222.060, "ms_total": 222.296, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5003.109, "t_done_ms": 5248.434, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 244.932, "ms_total": 245.182, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6002.991, "t_done_ms": 6421.477, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 417.805, "ms_total": 418.344, "n_past_after": 642, "text_len": 24, "text": "There is a tall glass of"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.916, "t_done_ms": 7548.683, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 545.425, "ms_total": 547.549, "n_past_after": 729, "text_len": 37, "text": "what looks like a chocolate milkshake"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8003.045, "t_done_ms": 8319.151, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 315.813, "ms_total": 316.018, "n_past_after": 812, "text_len": 11, "text": "topped with"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.390, "t_done_ms": 9401.964, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 401.144, "ms_total": 401.354, "n_past_after": 897, "text_len": 19, "text": "whipped cream. Next"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.460, "t_done_ms": 10433.514, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 432.764, "ms_total": 432.959, "n_past_after": 983, "text_len": 22, "text": "to it there is a slice"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.383, "t_done_ms": 11342.668, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 341.929, "ms_total": 342.199, "n_past_after": 1066, "text_len": 16, "text": "of white layered"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.653, "t_done_ms": 12332.215, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 331.249, "ms_total": 331.472, "n_past_after": 1148, "text_len": 9, "text": "cake with"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.407, "t_done_ms": 13383.746, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 382.998, "ms_total": 383.229, "n_past_after": 1233, "text_len": 21, "text": "a little bit missing."},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.288, "t_done_ms": 14389.071, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 388.340, "ms_total": 388.582, "n_past_after": 1317, "text_len": 19, "text": "There are two forks"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.271, "t_done_ms": 15248.781, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 248.190, "ms_total": 248.408, "n_past_after": 1336, "text_len": 17, "text": "on a white napkin"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7475.644, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8012.196, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8695.200, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9767.077, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10844.828, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11689.111, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12736.221, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13800.553, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14815.267, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15637.953, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

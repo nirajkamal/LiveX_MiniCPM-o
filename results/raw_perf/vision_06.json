@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.197, "t_done_ms": 646.878, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 626.788, "ms_total": 632.058, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.338, "t_done_ms": 1240.956, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 240.304, "ms_total": 240.531, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.284, "t_done_ms": 2191.877, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 191.243, "ms_total": 191.443, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.332, "t_done_ms": 3210.463, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 209.810, "ms_total": 210.015, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.709, "t_done_ms": 4238.159, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 237.190, "ms_total": 237.388, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.719, "t_done_ms": 5219.535, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 218.538, "ms_total": 218.761, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.527, "t_done_ms": 6606.204, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 605.469, "ms_total": 605.621, "n_past_after": 647, "text_len": 40, "text": "In front of me there's a group of people"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.779, "t_done_ms": 7490.184, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 489.127, "ms_total": 489.321, "n_past_after": 731, "text_len": 22, "text": "standing in what looks"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.338, "t_done_ms": 8417.858, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 417.234, "ms_total": 417.449, "n_past_after": 817, "text_len": 23, "text": "like a kitchen. There's"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9001.892, "t_done_ms": 9368.816, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 366.456, "ms_total": 366.834, "n_past_after": 900, "text_len": 13, "text": "a large metal"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.346, "t_done_ms": 10338.275, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 337.505, "ms_total": 337.837, "n_past_after": 982, "text_len": 23, "text": "commercial refrigerator"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.472, "t_done_ms": 11437.216, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 436.467, "ms_total": 436.664, "n_past_after": 1067, "text_len": 16, "text": "in the back, and"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.556, "t_done_ms": 12343.312, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 342.459, "ms_total": 342.674, "n_past_after": 1151, "text_len": 20, "text": "on the counter there"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13001.549, "t_done_ms": 13406.418, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 404.479, "ms_total": 404.695, "n_past_after": 1236, "text_len": 27, "text": "are some cooking items like"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.342, "t_done_ms": 14397.482, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 396.788, "ms_total": 397.049, "n_past_after": 1321, "text_len": 16, "text": "a big brown pot,"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.314, "t_done_ms": 15152.059, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 151.416, "ms_total": 151.625, "n_past_after": 1337, "text_len": 7, "text": "a metal"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7482.575, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7961.223, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8776.905, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9745.035, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10713.618, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11789.515, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12699.137, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13759.087, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14742.491, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15476.739, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

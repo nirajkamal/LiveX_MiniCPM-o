@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.166, "t_done_ms": 516.110, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 515.743, "ms_total": 515.872, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1001.231, "t_done_ms": 1246.526, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 245.040, "ms_total": 245.221, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.571, "t_done_ms": 2206.099, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 205.177, "ms_total": 205.432, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.292, "t_done_ms": 3210.851, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 210.278, "ms_total": 210.441, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.442, "t_done_ms": 4195.163, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 194.444, "ms_total": 194.657, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.400, "t_done_ms": 5339.632, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 338.849, "ms_total": 339.071, "n_past_after": 562, "text_len": 23, "text": "You are holding up your"},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.578, "t_done_ms": 6336.802, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 335.970, "ms_total": 336.141, "n_past_after": 646, "text_len": 20, "text": "right hand with your"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7001.105, "t_done_ms": 7306.538, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 305.108, "ms_total": 305.344, "n_past_after": 729, "text_len": 11, "text": "palm facing"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.352, "t_done_ms": 8311.666, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 310.991, "ms_total": 311.245, "n_past_after": 811, "text_len": 9, "text": "away from"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.424, "t_done_ms": 9333.733, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 332.990, "ms_total": 333.208, "n_past_after": 895, "text_len": 13, "text": "you. It looks"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.293, "t_done_ms": 10306.765, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 306.122, "ms_total": 306.337, "n_past_after": 978, "text_len": 16, "text": "like the gesture"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.229, "t_done_ms": 11323.984, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 323.468, "ms_total": 323.667, "n_past_after": 1061, "text_len": 16, "text": "of showing three"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.288, "t_done_ms": 12342.511, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 341.862, "ms_total": 342.106, "n_past_after": 1144, "text_len": 10, "text": "fingers or"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.341, "t_done_ms": 13203.986, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 203.323, "ms_total": 203.557, "n_past_after": 1162, "text_len": 18, "text": "maybe a countdown."},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.297, "t_done_ms": 14135.716, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 135.100, "ms_total": 135.326, "n_past_after": 1177, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 5870.649, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6827.471, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7646.555, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8647.431, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9676.762, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10649.911, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11747.638, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12704.740, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13537.170, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14412.293, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14586.299, "n_samples": 11520, "sample_rate": 24000, "duration_s": 0.4800, "is_final": true, "audio_turn_id": 0}
+  ]
+}

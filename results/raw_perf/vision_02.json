@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.133, "t_done_ms": 803.664, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 801.841, "ms_total": 802.016, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.258, "t_done_ms": 1240.834, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 240.353, "ms_total": 240.513, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.259, "t_done_ms": 2200.188, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 199.660, "ms_total": 199.867, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.271, "t_done_ms": 3213.721, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 212.963, "ms_total": 213.300, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.284, "t_done_ms": 4202.559, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 201.626, "ms_total": 202.174, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.278, "t_done_ms": 5223.977, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 223.337, "ms_total": 223.574, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.306, "t_done_ms": 6431.260, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 430.618, "ms_total": 430.834, "n_past_after": 643, "text_len": 29, "text": "I see a group of kids sitting"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.166, "t_done_ms": 7461.901, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 461.464, "ms_total": 461.623, "n_past_after": 729, "text_len": 20, "text": "in a small red ride."},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.271, "t_done_ms": 8321.200, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 320.580, "ms_total": 320.838, "n_past_after": 812, "text_len": 14, "text": "The ride looks"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.246, "t_done_ms": 9375.055, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 374.507, "ms_total": 374.746, "n_past_after": 896, "text_len": 22, "text": "like a miniature train"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.259, "t_done_ms": 10306.688, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 306.215, "ms_total": 306.355, "n_past_after": 979, "text_len": 14, "text": "cart with gold"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.263, "t_done_ms": 11433.083, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 432.546, "ms_total": 432.756, "n_past_after": 1065, "text_len": 19, "text": "striping. It’s on"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.239, "t_done_ms": 12324.699, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 324.214, "ms_total": 324.402, "n_past_after": 1148, "text_len": 16, "text": "tiny tracks that"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.324, "t_done_ms": 13396.726, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 396.172, "ms_total": 396.312, "n_past_after": 1233, "text_len": 22, "text": "run across a yellowish"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.273, "t_done_ms": 14365.500, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 364.934, "ms_total": 365.133, "n_past_after": 1317, "text_len": 15, "text": "floor. The kids"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.236, "t_done_ms": 15246.215, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 245.780, "ms_total": 245.926, "n_past_after": 1336, "text_len": 16, "text": "seem to be lined"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7513.550, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7947.325, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8709.564, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9739.607, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10651.886, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11810.595, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12655.788, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13757.089, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14702.769, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15617.787, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

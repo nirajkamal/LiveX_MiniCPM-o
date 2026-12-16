@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.315, "t_done_ms": 883.145, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 871.336, "ms_total": 881.708, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.534, "t_done_ms": 1248.204, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 247.382, "ms_total": 247.607, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.489, "t_done_ms": 2194.713, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 193.206, "ms_total": 193.424, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.499, "t_done_ms": 3209.111, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 208.262, "ms_total": 208.533, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.532, "t_done_ms": 4408.110, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 407.257, "ms_total": 407.464, "n_past_after": 485, "text_len": 32, "text": "You're holding up three fingers,"},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.442, "t_done_ms": 5407.455, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 406.557, "ms_total": 406.833, "n_past_after": 567, "text_len": 8, "text": "which is"},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6001.007, "t_done_ms": 6329.672, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 328.377, "ms_total": 328.575, "n_past_after": 651, "text_len": 21, "text": "often called making a"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.690, "t_done_ms": 7337.155, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 336.198, "ms_total": 336.386, "n_past_after": 735, "text_len": 15, "text": "peace sign or a"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.758, "t_done_ms": 8333.468, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 332.398, "ms_total": 332.614, "n_past_after": 819, "text_len": 14, "text": "three sign. It"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.666, "t_done_ms": 9242.926, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 241.901, "ms_total": 242.122, "n_past_after": 900, "text_len": 3, "text": "can"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10003.296, "t_done_ms": 10427.828, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 424.100, "ms_total": 424.479, "n_past_after": 987, "text_len": 35, "text": "mean that you're showing the number"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11001.120, "t_done_ms": 11312.496, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 311.033, "ms_total": 311.247, "n_past_after": 1070, "text_len": 13, "text": "three or just"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.658, "t_done_ms": 12323.381, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 322.497, "ms_total": 322.680, "n_past_after": 1153, "text_len": 16, "text": "posing playfully"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13001.472, "t_done_ms": 13203.560, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 201.767, "ms_total": 201.983, "n_past_after": 1171, "text_len": 11, "text": "in a photo."},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.527, "t_done_ms": 14129.247, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 128.384, "ms_total": 128.590, "n_past_after": 1186, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 5460.445, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 5881.506, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6724.667, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7690.500, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8694.675, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9573.693, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10770.450, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11663.233, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12666.903, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13592.066, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14464.652, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": true, "audio_turn_id": 0}
+  ]
+}

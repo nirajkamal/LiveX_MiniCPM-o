@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.217, "t_done_ms": 649.509, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 648.140, "ms_total": 648.858, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.278, "t_done_ms": 1250.902, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 250.414, "ms_total": 250.585, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.332, "t_done_ms": 2297.610, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 296.996, "ms_total": 297.215, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.357, "t_done_ms": 3254.118, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 253.455, "ms_total": 253.659, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.507, "t_done_ms": 4219.523, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 218.702, "ms_total": 218.949, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.376, "t_done_ms": 5202.570, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 201.848, "ms_total": 202.094, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.354, "t_done_ms": 6393.822, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 393.159, "ms_total": 393.388, "n_past_after": 643, "text_len": 33, "text": "There's a group of people sitting"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.271, "t_done_ms": 7356.633, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 355.982, "ms_total": 356.205, "n_past_after": 727, "text_len": 19, "text": "around a table with"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.329, "t_done_ms": 8386.948, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 386.310, "ms_total": 386.481, "n_past_after": 812, "text_len": 22, "text": "laptops open, probably"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.320, "t_done_ms": 9267.493, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 266.895, "ms_total": 267.116, "n_past_after": 893, "text_len": 7, "text": "working"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.417, "t_done_ms": 10346.354, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 345.619, "ms_total": 345.860, "n_past_after": 976, "text_len": 17, "text": "or collaborating."},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.360, "t_done_ms": 11333.325, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 332.679, "ms_total": 332.876, "n_past_after": 1059, "text_len": 15, "text": "The place looks"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.358, "t_done_ms": 12438.111, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 437.398, "ms_total": 437.633, "n_past_after": 1145, "text_len": 18, "text": "like a cozy, dimly"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13001.866, "t_done_ms": 13345.025, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 342.839, "ms_total": 343.068, "n_past_after": 1228, "text_len": 11, "text": "lit cafe or"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14002.541, "t_done_ms": 14329.338, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 326.482, "ms_total": 326.710, "n_past_after": 1311, "text_len": 16, "text": "restaurant, with"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.637, "t_done_ms": 15181.069, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 180.107, "ms_total": 180.332, "n_past_after": 1328, "text_len": 19, "text": "green lamps hanging"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 6915.757, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7806.800, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8771.054, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9638.413, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10690.546, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11691.348, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12860.103, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13685.747, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14660.353, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15511.729, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

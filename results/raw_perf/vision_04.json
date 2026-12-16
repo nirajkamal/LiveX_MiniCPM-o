@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.229, "t_done_ms": 554.032, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 553.404, "ms_total": 553.527, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.328, "t_done_ms": 1417.706, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 417.092, "ms_total": 417.296, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.319, "t_done_ms": 2234.841, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 234.279, "ms_total": 234.415, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.349, "t_done_ms": 3225.094, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 224.482, "ms_total": 224.648, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.318, "t_done_ms": 4227.193, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 226.641, "ms_total": 226.784, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.365, "t_done_ms": 5274.284, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 273.503, "ms_total": 273.805, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.350, "t_done_ms": 6374.733, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 374.076, "ms_total": 374.265, "n_past_after": 642, "text_len": 25, "text": "There is a beach scene in"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.369, "t_done_ms": 7386.639, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 386.021, "ms_total": 386.174, "n_past_after": 727, "text_len": 14, "text": "front of me. I"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.368, "t_done_ms": 8302.502, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 301.812, "ms_total": 302.054, "n_past_after": 809, "text_len": 5, "text": "see a"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.390, "t_done_ms": 9408.907, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 408.190, "ms_total": 408.396, "n_past_after": 895, "text_len": 22, "text": "man lying on the sand."},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.350, "t_done_ms": 10296.052, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 295.334, "ms_total": 295.544, "n_past_after": 977, "text_len": 8, "text": "There is"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.460, "t_done_ms": 11396.954, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 395.784, "ms_total": 395.975, "n_past_after": 1062, "text_len": 25, "text": "also a kite with colorful"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.584, "t_done_ms": 12366.283, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 365.419, "ms_total": 365.609, "n_past_after": 1146, "text_len": 17, "text": "streamers nearby."},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.554, "t_done_ms": 13306.587, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 305.661, "ms_total": 305.952, "n_past_after": 1228, "text_len": 8, "text": "It looks"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.337, "t_done_ms": 14388.177, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 387.587, "ms_total": 387.725, "n_past_after": 1313, "text_len": 19, "text": "like a sunny day by"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.597, "t_done_ms": 15204.058, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 202.613, "ms_total": 203.355, "n_past_after": 1330, "text_len": 10, "text": "the ocean."}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7000.482, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7922.299, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8678.331, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9799.384, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10659.936, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11769.305, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12750.640, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13641.578, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14745.624, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15542.080, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.396, "t_done_ms": 583.028, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 582.315, "ms_total": 582.510, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1001.337, "t_done_ms": 1225.910, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 224.326, "ms_total": 224.516, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.509, "t_done_ms": 2208.493, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 207.789, "ms_total": 207.918, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.513, "t_done_ms": 3213.685, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 212.869, "ms_total": 213.088, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.519, "t_done_ms": 4209.405, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 208.390, "ms_total": 208.821, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.488, "t_done_ms": 5200.295, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 199.572, "ms_total": 199.730, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.440, "t_done_ms": 6323.992, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 323.241, "ms_total": 323.454, "n_past_after": 641, "text_len": 23, "text": "I see a baseball player"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.487, "t_done_ms": 7343.144, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 342.328, "ms_total": 342.530, "n_past_after": 726, "text_len": 20, "text": "in a batting stance."},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.469, "t_done_ms": 8288.158, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 287.388, "ms_total": 287.610, "n_past_after": 808, "text_len": 5, "text": "She's"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.716, "t_done_ms": 9502.168, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 501.150, "ms_total": 501.365, "n_past_after": 893, "text_len": 20, "text": "wearing a dark green"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.938, "t_done_ms": 10427.060, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 425.764, "ms_total": 425.985, "n_past_after": 980, "text_len": 29, "text": "jersey with yellow lettering,"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11001.094, "t_done_ms": 11272.899, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 271.430, "ms_total": 271.712, "n_past_after": 1062, "text_len": 5, "text": "khaki"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12001.336, "t_done_ms": 12288.520, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 286.913, "ms_total": 287.096, "n_past_after": 1144, "text_len": 6, "text": "pants,"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.697, "t_done_ms": 13282.403, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 281.021, "ms_total": 281.220, "n_past_after": 1226, "text_len": 5, "text": "and a"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14002.083, "t_done_ms": 14390.483, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 387.962, "ms_total": 388.161, "n_past_after": 1312, "text_len": 27, "text": "black batting helmet. She's"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.707, "t_done_ms": 15150.500, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 149.552, "ms_total": 149.741, "n_past_after": 1328, "text_len": 9, "text": "holding a"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 6764.626, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7784.127, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8592.376, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9827.364, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10763.466, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11587.401, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12608.908, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13592.753, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14711.308, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15441.388, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

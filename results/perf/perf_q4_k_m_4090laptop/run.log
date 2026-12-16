@@ -1,0 +1,1146 @@
+0.01.106.975 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.51.369.058 W llama_context: n_ctx_seq (4096) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+0.51.995.140 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+vision_model_loader: model name:   
+vision_model_loader: description:  image encoder for MiniCPM-V
+vision_model_loader: GGUF version: 3
+vision_model_loader: alignment:    32
+vision_model_loader: n_tensors:    455
+vision_model_loader: n_kv:         20
+
+vision_ctx: vision using CUDA0 backend
+load_hparams: model_type:         0
+load_hparams: n_embd:             1152
+load_hparams: n_head:             16
+load_hparams: n_ff:               4304
+load_hparams: n_layer:            27
+load_hparams: ffn_op:             gelu
+load_hparams: projection_dim:     0
+
+--- vision hparams ---
+load_hparams: image_size:         448
+load_hparams: patch_size:         14
+load_hparams: minicpmv_version:   100045
+load_hparams: proj_scale_factor:  0
+load_hparams: n_wa_pattern:       0
+load_hparams: insert_layer_id:     0
+
+load_hparams: model size:         1044.36 MiB
+load_hparams: metadata size:      0.16 MiB
+load_tensors: ffn up/down are swapped
+alloc_compute_meta:      CUDA0 compute buffer size =   100.30 MiB
+alloc_compute_meta:        CPU compute buffer size =    18.30 MiB
+vision_set_batch_encode: vision batch encode disabled
+init tts....init t2w....flowGGUFModelLoader: init_backend device=gpu, gpu_idx=0, backend=CUDA0
+voc_hg2_model: init_backend device=gpu, gpu_idx=0, backend=CUDA0
+omni_warmup_vision: starting vision encoder warmup...
+omni_warmup_vision: vision encoder warmup finished
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=96256
+audition_audio_preprocess: Audio not aligned to 100ms (96256 samples = 6016.0ms), padded with silence to 97600 samples (6100ms)
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=610, n_mel=80, total_size=48800
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=610, n_mel=80, total_elements=48800
+audition_audio_batch_encode: Before incrementing iter: input_frames=610, n_tokens=305, current_iter=0, current_total=0, new_total=305, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 1 (total_tokens=305, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 61]
+audition_audio_batch_encode: Final output: 61 tokens x 4096 dims
+=== Duplex Perf Profiler ===
+  LLM:    /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf
+  Vision: /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/vision/MiniCPM-o-4_5-vision-F16.gguf (backend=metal)
+  Audio:  /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf
+  TTS:    /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-tts-F16.gguf (use_tts=1)
+  Interval: 1000ms | out-json: /home/nika/livex/out/perf_q4/perf_report.json
+14:22:18.424 === omni_init start
+14:22:18.424 media_type = 2, duplex_mode = 1, base_output_dir = /home/nika/livex/out/perf_q4
+14:22:18.424 === omni_init: loading new LLM model
+14:23:09.831 === omni_init: loading TTS model
+14:23:09.831 TTS model: loading with n_gpu_layers=-1
+14:23:23.870 TTS sampler: temp=0.80, top_p=0.85, top_k=25, rep_penalty=1.05
+14:23:23.870 TTS: loading weights from GGUF (emb_code, emb_text, projector_semantic, head_code)...
+14:23:35.900 TTS: head_code shape: dim0=6562, dim1=768, will transpose to [6562, 768]
+14:23:35.919 TTS: head_code loaded, verifying first few values:
+14:23:35.919   head_code_weight[0] = 0.01361084 (expect ~0.01385498)
+14:23:35.919   head_code_weight[1] = -0.01660156 (expect ~-0.01647949)
+14:23:35.919   head_code_weight[768] = 0.04101562 (this is weight[1, 0], expect ~0.04150391)
+14:23:35.946 TTS: weights loaded successfully
+14:23:35.947 Projector: loading from /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/tts/MiniCPM-o-4_5-projector-F16.gguf
+14:23:36.105 Projector: loaded successfully
+14:23:36.106 === omni_init: loading APM model
+14:23:42.958 APM: init from /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/audio/MiniCPM-o-4_5-audio-F16.gguf
+14:23:53.006 Token2Wav: found models in /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/token2wav-gguf
+14:23:53.070 Token2Wav: all model files found, initializing session...
+14:23:53.070 Token2Wav: CUDA detected, vocoder using GPU (gpu)
+14:23:53.070 Token2Wav: using prompt_cache from /mnt/c/livex_minicpm/models/MiniCPM-o-4_5-gguf/token2wav-gguf/prompt_cache.gguf
+14:24:03.401 Token2Wav: initialized successfully
+14:24:03.401 Python T2W: script_dir=./tools/omni/pyt2w, model_dir=./tools/omni/pyt2w/token2wav
+14:24:03.401 Token2Wav: 使用 C++ 实现
+14:24:03.401 === omni_init success: ctx_llama = 0x5c2b92111d40
+
+=== Duplex perf: 36 chunks, interval=1000ms ===
+14:24:03.402 stream_prefill: n_past = 0
+ voice_clone_prompt = <|im_start|>system
+Streaming Duplex Conversation! You are a helpful assistant.
+<|audio_start|>
+ assistant_prompt = <|audio_end|><|im_end|>
+
+14:24:03.402 system prompt ref_audio: tools/omni/assets/default_ref_audio/default_ref_audio.wav
+14:24:03.552 system prompt ref_audio embedding: n_pos=61
+14:24:03.599 🔒 n_keep 设置为 79 (system prompt tokens)，这部分永远不会被滑动窗口删除
+prefix : <|im_start|>user
+
+14:24:03.630 stream_prefill(index=0): system prompt 初始化完成，ref_audio 已在其中 prefill
+14:24:03.630 [SW] system_prompt registered: preserve_length=82 (will be protected from sliding)
+14:24:03.630 n_past = 82
+14:24:03.630 create llm & tts thread (duplex=1)
+14:24:51.696 [Duplex Stage 3] emb_cache initialized: 6 texts, 7 rows, hidden=4096, src=q4_K
+14:24:51.698 Duplex: encoder_thread created
+14:24:51.698 Duplex: encoder_thread started (Stage 2: VPM || APM)
+14:24:51.698 Duplex: llm_thread created
+14:24:51.699 Duplex: llm_thread started (strict 1:1 prefill/decode)
+14:24:51.699 create tts thread (duplex mode) success
+14:24:51.699 create t2w thread success
+14:24:51.699 
+
+c++ finish stream_prefill(index=0). n_past=82, n_keep=79, n_ctx=4096
+
+14:24:51.699 T2W thread (C++) started
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=1, current_total=50, new_total=100, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 2 (total_tokens=100, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in   298.93 ms
+
+encode_image_with_vision_chunks: image encoded in   320.99 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0000.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=2, current_total=100, new_total=150, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 3 (total_tokens=150, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in   105.49 ms
+
+encode_image_with_vision_chunks: image encoded in   131.35 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0001.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=3, current_total=150, new_total=200, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 4 (total_tokens=200, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    78.62 ms
+
+encode_image_with_vision_chunks: image encoded in    97.85 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0002.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=4, current_total=200, new_total=250, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 5 (total_tokens=250, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    63.00 ms
+
+encode_image_with_vision_chunks: image encoded in    91.88 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0003.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=5, current_total=250, new_total=300, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 6 (total_tokens=300, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    71.58 ms
+
+encode_image_with_vision_chunks: image encoded in   100.82 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0004.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=6, current_total=300, new_total=350, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 7 (total_tokens=350, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    68.62 ms
+
+encode_image_with_vision_chunks: image encoded in    94.23 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0005.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=7, current_total=350, new_total=400, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 8 (total_tokens=400, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    87.94 ms
+
+encode_image_with_vision_chunks: image encoded in   113.47 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0006.jpg
+14:24:51.700 omni_duplex_session_begin: session ready (workers started)
+14:24:51.704 TTS thread (duplex mode) started
+14:24:52.028 [prof] encoder index=1 VPM=326.1ms APM=123.5ms wall=327.0ms parallel_savings=122.6ms
+14:24:52.108 [prof] llm prefill (fused) n_past=82->159 tokens=77 ms=79.4
+14:24:52.108 Duplex decode: sync round_idx 0 -> 1
+14:24:52.108 Duplex decode: start, n_past=159, n_keep=79, n_ctx=4096
+14:24:52.159 Duplex decode: force_listen 1/3, emit __IS_LISTEN__
+--- Chunk 1/36 --- decode 458.5ms | e2e 458.7ms | n_past 161 | <|listen|>
+14:24:52.839 [prof] encoder index=2 VPM=137.4ms APM=29.0ms wall=137.6ms parallel_savings=28.8ms
+14:24:52.854 [prof] llm prefill (fused) n_past=161->238 tokens=77 ms=15.8
+14:24:52.854 Duplex decode: sync round_idx 1 -> 2
+14:24:52.854 Duplex decode: start, n_past=238, n_keep=79, n_ctx=4096
+14:24:52.915 Duplex decode: force_listen 2/3, emit __IS_LISTEN__
+--- Chunk 2/36 --- decode 213.8ms | e2e 214.0ms | n_past 240 | <|listen|>
+14:24:53.802 [prof] encoder index=3 VPM=100.5ms APM=27.2ms wall=100.8ms parallel_savings=27.0ms
+14:24:53.814 [prof] llm prefill (fused) n_past=240->317 tokens=77 ms=12.5
+14:24:53.814 Duplex decode: sync round_idx 2 -> 3
+14:24:53.814 Duplex decode: start, n_past=317, n_keep=79, n_ctx=4096
+14:24:53.877 Duplex decode: force_listen 3/3, emit __IS_LISTEN__
+--- Chunk 3/36 --- decode 176.3ms | e2e 176.5ms | n_past 319 | <|listen|>
+14:24:54.796 [prof] encoder index=4 VPM=95.0ms APM=28.8ms wall=95.4ms parallel_savings=28.4ms
+14:24:54.813 [prof] llm prefill (fused) n_past=319->396 tokens=77 ms=16.4
+14:24:54.813 Duplex decode: sync round_idx 3 -> 4
+14:24:54.813 Duplex decode: start, n_past=396, n_keep=79, n_ctx=4096
+14:24:54.887 Duplex decode: round boundary at n_past=398, total=1
+14:24:54.887 [prof] llm decode n_past=396->398 tokens=2 ms=73.9 listen=1
+14:24:54.887 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 4/36 --- decode 185.8ms | e2e 186.0ms | n_past 398 | <|listen|>
+14:24:55.807 [prof] encoder index=5 VPM=105.5ms APM=25.6ms wall=105.8ms parallel_savings=25.3ms
+14:24:55.826 [prof] llm prefill (fused) n_past=398->475 tokens=77 ms=19.2
+14:24:55.826 Duplex decode: sync round_idx 4 -> 5
+14:24:55.826 Duplex decode: start, n_past=475, n_keep=79, n_ctx=4096
+14:24:55.890 Duplex decode: round boundary at n_past=477, total=2
+14:24:55.891 [prof] llm decode n_past=475->477 tokens=2 ms=64.4 listen=1
+14:24:55.891 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 5/36 --- decode 189.6ms | e2e 189.8ms | n_past 477 | <|listen|>
+14:24:56.802 [prof] encoder index=6 VPM=100.4ms APM=19.4ms wall=100.7ms parallel_savings=19.1ms
+14:24:56.817 [prof] llm prefill (fused) n_past=477->554 tokens=77 ms=15.1
+14:24:56.817 Duplex decode: sync round_idx 5 -> 6
+14:24:56.817 Duplex decode: start, n_past=554, n_keep=79, n_ctx=4096
+14:24:56.997 [prof] llm decode n_past=554->561 tokens=7 ms=180.3 listen=0
+--- Chunk 6/36 --- decode 296.3ms | e2e 296.5ms | n_past 561 | <|speak|>
+14:24:56.997 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=4, is_end_of_turn=0, llm_text.len=21
+14:24:57.006 TTS Duplex: processing chunk_idx=0, n_tokens=4, is_end_of_turn=0
+14:24:57.018 TTS Local: generating audio tokens for chunk 0 (n_tokens=5, tts_n_embd=768, emb_size=3840)
+14:24:57.018 TTS Local: mode=duplex, max_audio_tokens=26
+14:24:57.018 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=0, new_size=6)
+14:24:57.018 TTS Local: first chunk - cleared KV cache
+14:24:57.018 TTS Local: first chunk - cleared tts_all_generated_tokens and tts_token_buffer
+14:24:57.070 TTS Local: prefill completed, n_past_tts=6
+14:24:57.070 TTS sample: is_first_token_overall=true, duplex_mode=1
+14:24:57.571 🎉 首响时间 (First Audio Response): 753ms
+14:24:57.571 T2W线程: wav_6000.wav | 0.84s audio | 230.0ms inference | RTF=0.27 | t=753ms | queue_wait=0.1ms
+14:24:57.818 [prof] encoder index=7 VPM=116.3ms APM=23.5ms wall=116.6ms parallel_savings=23.3ms
+14:24:57.834 [prof] llm prefill (fused) TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=8, current_total=400, new_total=450, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 9 (total_tokens=450, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    87.46 ms
+
+encode_image_with_vision_chunks: image encoded in   109.22 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0007.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=9, current_total=450, new_total=500, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 10 (total_tokens=500, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    63.19 ms
+
+encode_image_with_vision_chunks: image encoded in    91.58 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0008.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=10, current_total=500, new_total=550, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 11 (total_tokens=550, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    77.43 ms
+
+encode_image_with_vision_chunks: image encoded in   100.23 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0009.jpg
+n_past=561->638 tokens=77 ms=16.0
+14:24:57.834 Duplex decode: sync round_idx 6 -> 7
+14:24:57.834 Duplex decode: start, n_past=638, n_keep=79, n_ctx=4096
+14:24:57.964 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=2, is_end_of_turn=0, llm_text.len=9
+14:24:57.964 [prof] llm decode n_past=638->643 tokens=5 ms=130.5 listen=0
+--- Chunk 7/36 --- decode 263.4ms | e2e 263.6ms | n_past 643 | <|speak|>
+14:24:57.968 TTS Duplex: processing chunk_idx=1, n_tokens=2, is_end_of_turn=0
+14:24:57.974 TTS Local: generating audio tokens for chunk 1 (n_tokens=3, tts_n_embd=768, emb_size=2304)
+14:24:57.974 TTS Local: mode=duplex, max_audio_tokens=26
+14:24:57.974 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=1, new_size=4)
+14:24:57.974 TTS Local: chunk 1 - keeping KV cache, n_past_tts=32
+14:24:57.981 TTS Local: prefill completed, n_past_tts=36
+14:24:58.350 T2W线程: wav_7001.wav | 1.00s audio | 167.2ms inference | RTF=0.17 | t=516ms | queue_wait=0.1ms
+14:24:58.816 [prof] encoder index=8 VPM=114.8ms APM=32.3ms wall=115.0ms parallel_savings=32.2ms
+14:24:58.839 [prof] llm prefill (fused) n_past=643->720 tokens=77 ms=22.5
+14:24:58.839 Duplex decode: sync round_idx 7 -> 8
+14:24:58.839 Duplex decode: start, n_past=720, n_keep=79, n_ctx=4096
+14:24:59.020 Duplex decode: turn_eos (type=5), wait for chunk_eos
+14:24:59.057 [prof] llm decode n_past=720->729 tokens=9 ms=217.7 listen=0
+14:24:59.057 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=5, is_end_of_turn=1, llm_text.len=11
+--- Chunk 8/36 --- decode 355.7ms | e2e 355.8ms | n_past 729 | <|speak|>
+14:24:59.059 TTS Duplex: processing chunk_idx=2, n_tokens=5, is_end_of_turn=1
+14:24:59.082 TTS Local: generating audio tokens for chunk 2 (n_tokens=6, tts_n_embd=768, emb_size=4608)
+14:24:59.082 TTS Local: mode=duplex, max_audio_tokens=26
+14:24:59.082 TTS Local: is_end_of_turn=true, 添加 text_eos_embed (chunk_idx=2, new_size=7)
+14:24:59.082 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=2, new_size=8)
+14:24:59.082 TTS Local: chunk 2 - keeping KV cache, n_past_tts=62
+14:24:59.109 TTS Local: prefill completed, n_past_tts=70
+14:24:59.403 T2W线程: wav_8002.wav | 1.00s audio | 93.8ms inference | RTF=0.09 | t=563ms | queue_wait=0.1ms
+14:24:59.557 T2W线程: wav_8003.wav | 0.40s audio | 154.3ms inference | RTF=0.39 | t=718ms | queue_wait=0.1ms
+14:24:59.558 T2W线程: 写入结束标记 /home/nika/livex/out/perf_q4/tts_wav/generation_done.flag (last_wav=8003)
+14:24:59.798 [prof] encoder index=9 VPM=96.5ms APM=24.7ms wall=96.7ms parallel_savings=24.6ms
+14:24:59.820 [prof] llm prefill (fused) n_past=729->806 tokens=77 ms=22.4
+14:24:59.820 Duplex decode: sync round_idx 8 -> 9
+14:24:59.820 Duplex decode: start, n_past=806, n_keep=79, n_ctx=4096
+14:24:59.871 Duplex decode: LISTEN after SPEAK, flush TTS
+14:24:59.877 Duplex decode: round boundary at n_past=808, total=3
+14:24:59.877 [prof] llm decode n_past=806->808 tokens=2 ms=57.2 listen=1
+14:24:59.877 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:24:59.877 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:24:59.877 TTS Duplex: turn_eos already flushed, skipping TTS generation
+--- Chunk 9/36 --- decode 176.4ms | e2e 176.7ms | n_past 808 | <|listen|>
+14:25:00.815 [prof] encoder index=10 VPM=103.9ms APM=23.9ms wall=104.2ms parallel_savings=23.7ms
+14:25:00.833 [prof] llm prefill (fused) n_past=808->885 tokens=77 ms=17.8
+14:25:00.833 Duplex decode: sync round_idx 9 -> 10
+14:25:00.833 Duplex decode: start, n_past=885, n_keep=79, n_ctx=4096
+14:25:00.974 [prof] llm decode n_past=885->891 tokens=6 ms=141.7 listen=0
+14:25:00.975 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=3, is_end_of_turn=0, llm_text.len=9
+--- Chunk 10/36 --- decode 264.0ms | e2e 264.1ms | n_past 891 | <|speak|>
+14:25:00.975 TTS Duplex: processing chunk_idx=3, n_tokens=3, is_end_of_turn=0
+14:25:00.986 TTS Local: generating audio tokens for chunk 3 (n_tokens=4, tts_n_embd=768, emb_size=3072)
+14:25:00.986 TTS Local: mode=duplex, maTTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=11, current_total=550, new_total=600, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 12 (total_tokens=600, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    75.23 ms
+
+encode_image_with_vision_chunks: image encoded in    91.61 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0010.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=12, current_total=600, new_total=650, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 13 (total_tokens=650, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    75.10 ms
+
+encode_image_with_vision_chunks: image encoded in   102.67 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0011.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=13, current_total=650, new_total=700, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 14 (total_tokens=700, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    73.14 ms
+
+encode_image_with_vision_chunks: image encoded in   100.41 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0012.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=14, current_total=700, new_total=750, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 15 (total_tokens=750, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    73.94 ms
+
+encode_image_with_vision_chunks: image encoded in   101.40 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0013.jpg
+x_audio_tokens=26
+14:25:00.986 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=3, new_size=5)
+14:25:00.986 TTS Local: chunk 3 - keeping KV cache, n_past_tts=0
+14:25:00.996 TTS Local: prefill completed, n_past_tts=5
+14:25:00.996 TTS sample: is_first_token_overall=true, duplex_mode=1
+14:25:01.282 T2W线程: wav_10004.wav | 1.00s audio | 90.0ms inference | RTF=0.09 | t=448ms | queue_wait=0.1ms
+14:25:01.795 [prof] encoder index=11 VPM=94.2ms APM=21.9ms wall=94.3ms parallel_savings=21.8ms
+14:25:01.814 [prof] llm prefill (fused) n_past=891->968 tokens=77 ms=18.6
+14:25:01.814 Duplex decode: sync round_idx 10 -> 11
+14:25:01.814 Duplex decode: start, n_past=968, n_keep=79, n_ctx=4096
+14:25:01.889 Duplex decode: turn_eos (type=5), wait for chunk_eos
+14:25:01.918 [prof] llm decode n_past=968->972 tokens=4 ms=104.0 listen=0
+14:25:01.918 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:25:01.918 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:25:01.918 TTS Duplex: no LLM data but is_end_of_turn=true, calling TTS to flush buffer
+14:25:01.918 TTS Local: generating audio tokens for chunk 4 (n_tokens=0, tts_n_embd=768, emb_size=0)
+14:25:01.918 TTS Local: n_tokens=0 but is_end_of_turn=true, will add text_eos_embed and generate final tokens
+14:25:01.918 TTS Local: mode=duplex, max_audio_tokens=26
+14:25:01.918 TTS Local: is_end_of_turn=true, 添加 text_eos_embed (chunk_idx=4, new_size=1)
+14:25:01.918 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=4, new_size=2)
+14:25:01.918 TTS Local: chunk 4 - keeping KV cache, n_past_tts=31
+--- Chunk 11/36 --- decode 217.2ms | e2e 217.3ms | n_past 972 | <|speak|>
+14:25:01.940 TTS Local: prefill completed, n_past_tts=33
+14:25:02.170 T2W线程: wav_11005.wav | 0.64s audio | 150.5ms inference | RTF=0.24 | t=355ms | queue_wait=0.1ms
+14:25:02.173 T2W线程: 写入结束标记 /home/nika/livex/out/perf_q4/tts_wav/generation_done.flag (last_wav=11005)
+14:25:02.807 [prof] encoder index=12 VPM=105.4ms APM=22.4ms wall=105.5ms parallel_savings=22.3ms
+14:25:02.823 [prof] llm prefill (fused) n_past=972->1049 tokens=77 ms=16.0
+14:25:02.823 Duplex decode: sync round_idx 11 -> 12
+14:25:02.823 Duplex decode: start, n_past=1049, n_keep=79, n_ctx=4096
+14:25:02.882 Duplex decode: LISTEN after SPEAK, flush TTS
+14:25:02.892 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:25:02.892 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:25:02.892 TTS Duplex: turn_eos already flushed, skipping TTS generation
+14:25:02.893 Duplex decode: round boundary at n_past=1051, total=4
+14:25:02.893 [prof] llm decode n_past=1049->1051 tokens=2 ms=69.8 listen=1
+--- Chunk 12/36 --- decode 191.6ms | e2e 191.8ms | n_past 1051 | <|listen|>
+14:25:03.805 [prof] encoder index=13 VPM=103.6ms APM=27.6ms wall=103.7ms parallel_savings=27.4ms
+14:25:03.819 [prof] llm prefill (fused) n_past=1051->1128 tokens=77 ms=13.8
+14:25:03.819 Duplex decode: sync round_idx 12 -> 13
+14:25:03.819 Duplex decode: start, n_past=1128, n_keep=79, n_ctx=4096
+14:25:03.890 Duplex decode: round boundary at n_past=1130, total=5
+14:25:03.890 [prof] llm decode n_past=1128->1130 tokens=2 ms=71.1 listen=1
+14:25:03.890 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 13/36 --- decode 189.0ms | e2e 189.2ms | n_past 1130 | <|listen|>
+14:25:04.810 [prof] encoder index=14 VPM=109.2ms APM=21.9ms wall=109.4ms parallel_savings=21.7ms
+14:25:04.822 [prof] llm prefill (fused) n_past=1130->1207 tokens=77 ms=11.3
+14:25:04.822 Duplex decode: sync round_idx 13 -> 14
+14:25:04.822 Duplex decode: start, n_past=1207, n_keep=79, n_ctx=4096
+14:25:04.912 Duplex decode: round boundary at n_past=1209, total=6
+14:25:04.912 [prof] llm decode n_past=1207->1209 tokens=2 ms=90.7 listen=1
+14:25:04.913 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 14/36 --- decode 211.7ms | e2e 21audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=15, current_total=750, new_total=800, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 16 (total_tokens=800, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    80.49 ms
+
+encode_image_with_vision_chunks: image encoded in   115.73 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0014.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=16, current_total=800, new_total=850, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 17 (total_tokens=850, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    79.36 ms
+
+encode_image_with_vision_chunks: image encoded in   103.44 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0015.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=17, current_total=850, new_total=900, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 18 (total_tokens=900, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    69.27 ms
+
+encode_image_with_vision_chunks: image encoded in    95.60 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0016.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=18, current_total=900, new_total=950, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 19 (total_tokens=950, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    73.62 ms
+
+encode_image_with_vision_chunks: image encoded in   100.52 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0017.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=19, current_total=950, new_total=1000, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 20 (total_tokens=1000, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    74.80 ms
+
+encode_image_with_vision_chunks: image encoded in   104.49 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0018.jpg
+1.9ms | n_past 1209 | <|listen|>
+14:25:05.832 [prof] encoder index=15 VPM=129.9ms APM=44.9ms wall=130.2ms parallel_savings=44.6ms
+14:25:05.848 [prof] llm prefill (fused) n_past=1209->1286 tokens=77 ms=16.3
+14:25:05.848 Duplex decode: sync round_idx 14 -> 15
+14:25:05.848 Duplex decode: start, n_past=1286, n_keep=79, n_ctx=4096
+14:25:05.915 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+14:25:05.915 Duplex decode: round boundary at n_past=1288, total=7
+14:25:05.915 [prof] llm decode n_past=1286->1288 tokens=2 ms=66.8 listen=1
+--- Chunk 15/36 --- decode 213.5ms | e2e 213.9ms | n_past 1288 | <|listen|>
+14:25:06.807 [prof] encoder index=16 VPM=106.0ms APM=22.8ms wall=106.1ms parallel_savings=22.7ms
+14:25:06.819 [prof] llm prefill (fused) n_past=1288->1365 tokens=77 ms=12.0
+14:25:06.819 Duplex decode: sync round_idx 15 -> 16
+14:25:06.819 Duplex decode: start, n_past=1365, n_keep=79, n_ctx=4096
+14:25:06.890 Duplex decode: round boundary at n_past=1367, total=8
+14:25:06.890 [prof] llm decode n_past=1365->1367 tokens=2 ms=71.3 listen=1
+14:25:06.891 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 16/36 --- decode 189.7ms | e2e 189.8ms | n_past 1367 | <|listen|>
+14:25:07.802 [prof] encoder index=17 VPM=100.5ms APM=24.0ms wall=100.7ms parallel_savings=23.9ms
+14:25:07.815 [prof] llm prefill (fused) n_past=1367->1444 tokens=77 ms=12.7
+14:25:07.815 Duplex decode: sync round_idx 16 -> 17
+14:25:07.815 Duplex decode: start, n_past=1444, n_keep=79, n_ctx=4096
+14:25:07.973 [prof] llm decode n_past=1444->1450 tokens=6 ms=158.2 listen=0
+14:25:07.973 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=3, is_end_of_turn=0, llm_text.len=9
+--- Chunk 17/36 --- decode 271.8ms | e2e 272.1ms | n_past 1450 | <|speak|>
+14:25:07.973 TTS Duplex: processing chunk_idx=4, n_tokens=3, is_end_of_turn=0
+14:25:07.989 TTS Local: generating audio tokens for chunk 4 (n_tokens=4, tts_n_embd=768, emb_size=3072)
+14:25:07.989 TTS Local: mode=duplex, max_audio_tokens=26
+14:25:07.989 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=4, new_size=5)
+14:25:07.989 TTS Local: chunk 4 - keeping KV cache, n_past_tts=0
+14:25:07.997 TTS Local: prefill completed, n_past_tts=5
+14:25:07.997 TTS sample: is_first_token_overall=true, duplex_mode=1
+14:25:08.281 T2W线程: wav_17006.wav | 1.00s audio | 90.1ms inference | RTF=0.09 | t=466ms | queue_wait=0.1ms
+14:25:08.804 [prof] encoder index=18 VPM=103.1ms APM=27.4ms wall=103.2ms parallel_savings=27.2ms
+14:25:08.820 [prof] llm prefill (fused) n_past=1450->1527 tokens=77 ms=15.2
+14:25:08.820 Duplex decode: sync round_idx 17 -> 18
+14:25:08.820 Duplex decode: start, n_past=1527, n_keep=79, n_ctx=4096
+14:25:08.899 Duplex decode: turn_eos (type=5), wait for chunk_eos
+14:25:08.928 [prof] llm decode n_past=1527->1531 tokens=4 ms=108.6 listen=0
+14:25:08.928 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:25:08.928 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:25:08.928 TTS Duplex: no LLM data but is_end_of_turn=true, calling TTS to flush buffer
+14:25:08.928 TTS Local: generating audio tokens for chunk 5 (n_tokens=0, tts_n_embd=768, emb_size=0)
+14:25:08.928 TTS Local: n_tokens=0 but is_end_of_turn=true, will add text_eos_embed and generate final tokens
+14:25:08.928 TTS Local: mode=duplex, max_audio_tokens=26
+14:25:08.928 TTS Local: is_end_of_turn=true, 添加 text_eos_embed (chunk_idx=5, new_size=1)
+14:25:08.928 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=5, new_size=2)
+14:25:08.928 TTS Local: chunk 5 - keeping KV cache, n_past_tts=31
+--- Chunk 18/36 --- decode 227.5ms | e2e 227.7ms | n_past 1531 | <|speak|>
+14:25:08.950 TTS Local: prefill completed, n_past_tts=33
+14:25:09.074 T2W线程: wav_18007.wav | 0.40s audio | 95.5ms inference | RTF=0.24 | t=254ms | queue_wait=0.0ms
+14:25:09.075 T2W线程: 写入结束标记 /home/nika/livex/out/perf_q4/tts_wav/generation_done.flag (last_wav=18007)
+14:TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=20, current_total=1000, new_total=1050, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 21 (total_tokens=1050, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    84.80 ms
+
+encode_image_with_vision_chunks: image encoded in   106.41 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0019.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=21, current_total=1050, new_total=1100, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 22 (total_tokens=1100, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    96.72 ms
+
+encode_image_with_vision_chunks: image encoded in   109.62 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0020.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=22, current_total=1100, new_total=1150, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 23 (total_tokens=1150, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    74.19 ms
+
+encode_image_with_vision_chunks: image encoded in   100.75 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0021.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=23, current_total=1150, new_total=1200, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 24 (total_tokens=1200, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    83.10 ms
+
+encode_image_with_vision_chunks: image encoded in   106.69 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0022.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=24, current_total=1200, new_total=1250, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 25 (total_tokens=1250, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    98.30 ms
+
+encode_image_with_vision_chunks: image encoded in   118.66 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0023.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=25, current_total=1250, new_total=1300, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 26 (total_tokens=1300, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in   101.28 ms
+
+encode_image_with_vision_chunks: image encoded in   131.56 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0024.jpg
+25:09.811 [prof] encoder index=19 VPM=110.0ms APM=24.7ms wall=110.1ms parallel_savings=24.5ms
+14:25:09.828 [prof] llm prefill (fused) n_past=1531->1608 tokens=77 ms=17.1
+14:25:09.828 Duplex decode: sync round_idx 18 -> 19
+14:25:09.828 Duplex decode: start, n_past=1608, n_keep=79, n_ctx=4096
+14:25:09.885 Duplex decode: LISTEN after SPEAK, flush TTS
+14:25:09.894 Duplex decode: round boundary at n_past=1610, total=9
+14:25:09.894 [prof] llm decode n_past=1608->1610 tokens=2 ms=66.1 listen=1
+14:25:09.895 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:25:09.895 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:25:09.895 TTS Duplex: turn_eos already flushed, skipping TTS generation
+--- Chunk 19/36 --- decode 193.5ms | e2e 193.8ms | n_past 1610 | <|listen|>
+14:25:10.810 [prof] encoder index=20 VPM=109.1ms APM=31.1ms wall=109.3ms parallel_savings=30.9ms
+14:25:10.823 [prof] llm prefill (fused) n_past=1610->1687 tokens=77 ms=12.3
+14:25:10.823 Duplex decode: sync round_idx 19 -> 20
+14:25:10.823 Duplex decode: start, n_past=1687, n_keep=79, n_ctx=4096
+14:25:10.905 Duplex decode: round boundary at n_past=1689, total=10
+14:25:10.905 [prof] llm decode n_past=1687->1689 tokens=2 ms=82.0 listen=1
+14:25:10.905 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 20/36 --- decode 203.8ms | e2e 203.9ms | n_past 1689 | <|listen|>
+14:25:11.813 [prof] encoder index=21 VPM=112.5ms APM=37.4ms wall=112.6ms parallel_savings=37.3ms
+14:25:11.827 [prof] llm prefill (fused) n_past=1689->1766 tokens=77 ms=13.0
+14:25:11.827 Duplex decode: sync round_idx 20 -> 21
+14:25:11.827 Duplex decode: start, n_past=1766, n_keep=79, n_ctx=4096
+14:25:11.901 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+14:25:11.901 Duplex decode: round boundary at n_past=1768, total=11
+14:25:11.901 [prof] llm decode n_past=1766->1768 tokens=2 ms=74.7 listen=1
+--- Chunk 21/36 --- decode 200.3ms | e2e 200.6ms | n_past 1768 | <|listen|>
+14:25:12.804 [prof] encoder index=22 VPM=102.7ms APM=27.1ms wall=103.0ms parallel_savings=26.9ms
+14:25:12.823 [prof] llm prefill (fused) n_past=1768->1845 tokens=77 ms=18.8
+14:25:12.823 Duplex decode: sync round_idx 21 -> 22
+14:25:12.823 Duplex decode: start, n_past=1845, n_keep=79, n_ctx=4096
+14:25:12.890 Duplex decode: round boundary at n_past=1847, total=12
+14:25:12.890 [prof] llm decode n_past=1845->1847 tokens=2 ms=66.9 listen=1
+14:25:12.890 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 22/36 --- decode 188.9ms | e2e 189.1ms | n_past 1847 | <|listen|>
+14:25:13.811 [prof] encoder index=23 VPM=109.4ms APM=28.9ms wall=109.6ms parallel_savings=28.8ms
+14:25:13.823 [prof] llm prefill (fused) n_past=1847->1924 tokens=77 ms=12.4
+14:25:13.823 Duplex decode: sync round_idx 22 -> 23
+14:25:13.823 Duplex decode: start, n_past=1924, n_keep=79, n_ctx=4096
+14:25:13.909 Duplex decode: round boundary at n_past=1926, total=13
+14:25:13.909 [prof] llm decode n_past=1924->1926 tokens=2 ms=86.0 listen=1
+14:25:13.909 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 23/36 --- decode 208.2ms | e2e 208.5ms | n_past 1926 | <|listen|>
+14:25:14.833 [prof] encoder index=24 VPM=124.5ms APM=32.1ms wall=124.7ms parallel_savings=31.9ms
+14:25:14.849 [prof] llm prefill (fused) n_past=1926->2003 tokens=77 ms=16.2
+14:25:14.849 Duplex decode: sync round_idx 23 -> 24
+14:25:14.849 Duplex decode: start, n_past=2003, n_keep=79, n_ctx=4096
+14:25:14.921 Duplex decode: round boundary at n_past=2005, total=14
+14:25:14.921 [prof] llm decode n_past=2003->2005 tokens=2 ms=72.6 listen=1
+14:25:14.921 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 24/36 --- decode 213.5ms | e2e 213.8ms | n_past 2005 | <|listen|>
+14:25:15.849 [prof] encoder index=25 VPM=137.9ms APM=34.7ms wall=138.1ms paraaudition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=26, current_total=1300, new_total=1350, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 27 (total_tokens=1350, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in   101.58 ms
+
+encode_image_with_vision_chunks: image encoded in   133.50 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0025.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=27, current_total=1350, new_total=1400, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 28 (total_tokens=1400, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    84.33 ms
+
+encode_image_with_vision_chunks: image encoded in   118.83 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0026.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=28, current_total=1400, new_total=1450, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 29 (total_tokens=1450, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    71.51 ms
+
+encode_image_with_vision_chunks: image encoded in   107.37 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0027.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=29, current_total=1450, new_total=1500, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 30 (total_tokens=1500, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    80.21 ms
+
+encode_image_with_vision_chunks: image encoded in   103.94 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0028.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Position encoding buffer exhausted (effective_iter=30 >= n_iter=30), resetting KV cache
+audition_whisper_clear_kv_cache: KV cache cleared
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=0, current_total=0, new_total=50, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 1 (total_tokens=50, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    72.82 ms
+
+encode_image_with_vision_chunks: image encoded in   100.43 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0029.jpg
+llel_savings=34.5ms
+14:25:15.849 ⚠️ slide TRIGGERED: n_past=2005, chunk=77, trigger=2048, n_ctx=4096, n_keep=79, rounds=14
+14:25:15.850 ⚠️ slide DONE: n_past 2005→1686, freed 319, boundaries_kept=13, TTS KV cleared
+14:25:15.873 [prof] llm prefill (fused) n_past=2005->1763 tokens=-242 ms=24.5
+14:25:15.873 Duplex decode: sync round_idx 24 -> 25
+14:25:15.873 Duplex decode: start, n_past=1763, n_keep=79, n_ctx=4096
+14:25:15.14945 :25:15Duplex decode: round boundary at n_past=1765, total=14
+14:25:15.945 [prof] llm decode n_past=1763->1765 tokens=2 ms=72.3 listen=1
+.945 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 25/36 --- decode 235.1ms | e2e 235.3ms | n_past 1765 | <|listen|>
+14:25:16.853 [prof] encoder index=26 VPM=144.1ms APM=43.2ms wall=144.3ms parallel_savings=43.0ms
+14:25:16.869 [prof] llm prefill (fused) n_past=1765->1842 tokens=77 ms=15.5
+14:25:16.869 Duplex decode: sync round_idx 25 -> 26
+14:25:16.869 Duplex decode: start, n_past=1842, n_keep=79, n_ctx=4096
+14:25:16.942 Duplex decode: round boundary at n_past=1844, total=15
+14:25:16.942 [prof] llm decode n_past=1842->1844 tokens=2 ms=73.3 listen=1
+14:25:16.942 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 26/36 --- decode 233.2ms | e2e 233.8ms | n_past 1844 | <|listen|>
+14:25:17.841 [prof] encoder index=27 VPM=130.1ms APM=36.9ms wall=130.3ms parallel_savings=36.7ms
+14:25:17.854 [prof] llm prefill (fused) n_past=1844->1921 tokens=77 ms=13.2
+14:25:17.854 Duplex decode: sync round_idx 26 -> 27
+14:25:17.854 Duplex decode: start, n_past=1921, n_keep=79, n_ctx=4096
+14:25:17.928 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+14:25:17.928 Duplex decode: round boundary at n_past=1923, total=16
+14:25:17.928 [prof] llm decode n_past=1921->1923 tokens=2 ms=74.1 listen=1
+--- Chunk 27/36 --- decode 217.8ms | e2e 218.1ms | n_past 1923 | <|listen|>
+14:25:18.819 [prof] encoder index=28 VPM=114.1ms APM=33.9ms wall=114.3ms parallel_savings=33.7ms
+14:25:18.831 [prof] llm prefill (fused) n_past=1923->2000 tokens=77 ms=12.7
+14:25:18.831 Duplex decode: sync round_idx 27 -> 28
+14:25:18.831 Duplex decode: start, n_past=2000, n_keep=79, n_ctx=4096
+14:25:18.14:25:1800.905 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+905 Duplex decode: round boundary at n_past=2002, total=17
+14:25:18.905 [prof] llm decode n_past=2000->2002 tokens=2 ms=73.5 listen=1
+--- Chunk 28/36 --- decode 200.6ms | e2e 200.8ms | n_past 2002 | <|listen|>
+14:25:19.816 [prof] encoder index=29 VPM=110.0ms APM=26.4ms wall=110.1ms parallel_savings=26.2ms
+14:25:19.816 ⚠️ slide TRIGGERED: n_past=2002, chunk=77, trigger=2048, n_ctx=4096, n_keep=79, rounds=17
+14:25:19.819 ⚠️ slide DONE: n_past 2002→1923, freed 79, boundaries_kept=16, TTS KV cleared
+14:25:19.844 [prof] llm prefill (fused) n_past=2002->2000 tokens=-2 ms=28.1
+14:25:19.844 Duplex decode: sync round_idx 28 -> 29
+14:25:19.844 Duplex decode: start, n_past=2000, n_keep=79, n_ctx=4096
+14:25:19.919 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+14:25:19.919 Duplex decode: round boundary at n_past=2002, total=17
+14:25:19.919 [prof] llm decode n_past=2000->2002 tokens=2 ms=74.8 listen=1
+--- Chunk 29/36 --- decode 213.4ms | e2e 213.6ms | n_past 2002 | <|listen|>
+14:25:20.812 [prof] encoder index=30 VPM=106.4ms APM=30.3ms wall=106.5ms parallel_savings=30.1ms
+14:25:20.812 ⚠️ slide TRIGGERED: n_past=2002, chunk=77, trigger=2048, n_ctx=4096, n_keep=79, rounds=17
+14:25:20.813 ⚠️ slide DONE: n_past 2002→1671, freed 331, boundaries_kept=16, TTS KV cleared
+14:25:20.830 [prof] llm prefill (fused) n_past=2002->1748 tokens=-254 ms=18.3
+14:25:20.830 Duplex decode: sync round_idx 29 -> 30
+14:25:20.830 Duplex decode: start, n_past=1748, n_keep=79, n_ctx=4096
+14:25:20.943 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=1, is_end_of_turTTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_6.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=1, current_total=50, new_total=100, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 2 (total_tokens=100, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    92.79 ms
+
+encode_image_with_vision_chunks: image encoded in   116.93 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0030.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_6.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_7.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=2, current_total=100, new_total=150, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 3 (total_tokens=150, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    91.34 ms
+
+encode_image_with_vision_chunks: image encoded in   119.33 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0031.jpg
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_6.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_7.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=3, current_total=150, new_total=200, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 4 (total_tokens=200, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    78.19 ms
+
+encode_image_with_vision_chunks: image encoded in   116.12 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0032.jpg
+n=0, llm_text.len=3
+14:25:20.944 [prof] llm decode n_past=1748->1752 tokens=4 ms=113.1 listen=0
+--- Chunk 30/36 --- decode 238.1ms | e2e 238.4ms | n_past 1752 | <|speak|>
+14:25:20.944 TTS Duplex: processing chunk_idx=5, n_tokens=1, is_end_of_turn=0
+14:25:20.957 TTS Local: generating audio tokens for chunk 5 (n_tokens=2, tts_n_embd=768, emb_size=1536)
+14:25:20.957 TTS Local: mode=duplex, max_audio_tokens=26
+14:25:20.957 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=5, new_size=3)
+14:25:20.957 TTS Local: chunk 5 - keeping KV cache, n_past_tts=0
+14:25:20.971 TTS Local: prefill completed, n_past_tts=3
+14:25:20.971 TTS sample: is_first_token_overall=true, duplex_mode=1
+14:25:21.377 T2W线程: wav_30008.wav | 1.00s audio | 200.6ms inference | RTF=0.20 | t=546ms | queue_wait=0.1ms
+14:25:21.828 [prof] encoder index=31 VPM=123.0ms APM=30.0ms wall=123.2ms parallel_savings=29.8ms
+14:25:21.838 [prof] llm prefill (fused) n_past=1752->1829 tokens=77 ms=10.5
+14:25:21.838 Duplex decode: sync round_idx 30 -> 31
+14:25:21.838 Duplex decode: start, n_past=1829, n_keep=79, n_ctx=4096
+14:25:21.998 [prof] llm decode n_past=1829->1834 tokens=5 ms=159.2 listen=0
+14:25:21.998 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=2, is_end_of_turn=0, llm_text.len=6
+14:25:21.998 TTS Duplex: processing chunk_idx=6, n_tokens=2, is_end_of_turn=0
+--- Chunk 31/36 --- decode 293.0ms | e2e 293.4ms | n_past 1834 | <|speak|>
+14:25:22.032 TTS Local: generating audio tokens for chunk 6 (n_tokens=3, tts_n_embd=768, emb_size=2304)
+14:25:22.032 TTS Local: mode=duplex, max_audio_tokens=26
+14:25:22.032 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=6, new_size=4)
+14:25:22.032 TTS Local: chunk 6 - keeping KV cache, n_past_tts=29
+14:25:22.048 TTS Local: prefill completed, n_past_tts=33
+14:25:22.371 T2W线程: wav_31009.wav | 1.00s audio | 123.9ms inference | RTF=0.12 | t=532ms | queue_wait=0.1ms
+14:25:22.824 [prof] encoder index=32 VPM=121.9ms APM=30.0ms wall=122.0ms parallel_savings=29.9ms
+14:25:22.842 [prof] llm prefill (fused) n_past=1834->1911 tokens=77 ms=18.3
+14:25:22.842 Duplex decode: sync round_idx 31 -> 32
+14:25:22.842 Duplex decode: start, n_past=1911, n_keep=79, n_ctx=4096
+14:25:22.921 Duplex decode: turn_eos (type=5), wait for chunk_eos
+14:25:22.951 [prof] llm decode n_past=1911->1915 tokens=4 ms=108.8 listen=0
+14:25:22.951 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:25:22.951 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:25:22.951 TTS Duplex: no LLM data but is_end_of_turn=true, calling TTS to flush buffer
+14:25:22.951 TTS Local: generating audio tokens for chunk 7 (n_tokens=0, tts_n_embd=768, emb_size=0)
+14:25:22.951 TTS Local: n_tokens=0 but is_end_of_turn=true, will add text_eos_embed and generate final tokens
+14:25:22.951 TTS Local: mode=duplex, max_audio_tokens=26
+--- Chunk 32/36 --- decode 249.3ms | e2e 249.4ms | n_past 1915 | <|speak|>
+14:25:22.951 TTS Local: is_end_of_turn=true, 添加 text_eos_embed (chunk_idx=7, new_size=1)
+14:25:22.951 TTS Local: 在 prefill 前添加 audio_bos (chunk_idx=7, new_size=2)
+14:25:22.951 TTS Local: chunk 7 - keeping KV cache, n_past_tts=59
+14:25:22.973 TTS Local: prefill completed, n_past_tts=61
+14:25:23.207 T2W线程: wav_32010.wav | 0.60s audio | 178.4ms inference | RTF=0.30 | t=364ms | queue_wait=0.1ms
+14:25:23.209 T2W线程: 写入结束标记 /home/nika/livex/out/perf_q4/tts_wav/generation_done.flag (last_wav=32010)
+14:25:23.825 [prof] encoder index=33 VPM=121.9ms APM=41.7ms wall=122.2ms parallel_savings=41.4ms
+14:25:23.841 [prof] llm prefill (fused) n_past=1915->1992 tokens=77 ms=16.6
+14:25:23.841 Duplex decode: sync round_idx 32 -> 33
+14:25:23.841 Duplex decode: start, n_past=1992, n_keep=79, n_ctx=4096
+14:25:23.902 Duplex decode: LISTEN after SPEAK, flush TTS
+1414:25:23.:910 25:23Duplex decode: round boundary at n_past=1994, total=17
+14:25:23.910 [prof] llm decode n_past=1992->1994 tokens=2 ms=68.8 listen=1
+.910 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_0.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_1.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_2.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_3.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_4.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_5.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_6.wav does not exist or is empty
+TTS: chunk file /home/nika/livex/out/perf_q4/tts_wav/tts_output_chunk_7.wav does not exist or is empty
+TTS: no valid WAV files to merge
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=4, current_total=200, new_total=250, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 5 (total_tokens=250, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    78.09 ms
+
+encode_image_with_vision_chunks: image encoded in   104.97 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0033.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=5, current_total=250, new_total=300, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 6 (total_tokens=300, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    67.11 ms
+
+encode_image_with_vision_chunks: image encoded in    98.69 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0034.jpg
+audition_audio_preprocess: Decoded audio - sample_rate=16000, n_samples=16000
+audition_get_mel_filters: Retrieved mel filters from model: 80 mel bins x 201 fft bins
+audition_audio_preprocess: Using mel filters - n_mel=80, n_fft=201
+audition_audio_preprocess: Generated 1 mel spectrogram chunk(s)
+audition_audio_preprocess: Mel spectrogram ready - n_len=100, n_mel=80, total_size=8000
+build_whisper: Whisper encoder graph built (projector output, pre-pooling)
+audition_audio_batch_encode: Audio input data - n_step=100, n_mel=80, total_elements=8000
+audition_audio_batch_encode: Before incrementing iter: input_frames=100, n_tokens=50, current_iter=6, current_total=300, new_total=350, max_tokens=1500
+audition_audio_batch_encode: KV cache iter incremented to 7 (total_tokens=350, max_tokens=1500)
+audition_audio_batch_encode: Final output shape: [4096, 10]
+audition_audio_batch_encode: Final output: 10 tokens x 4096 dims
+encode_image_with_vision_chunks: overview encoded in    69.99 ms
+
+encode_image_with_vision_chunks: image encoded in   106.19 ms by vision (1 chunks, 64 total tokens, grid: 0x0)
+omni_image_embed_make_chunks_with_filename: created 1 vision chunks from tools/omni/assets/test_case/duplex_omni_test_case/duplex_omni_test_case_0035.jpg
+ids.size=0, is_end_of_turn=1, llm_text.len=0
+14:25:23.910 TTS Duplex: empty final chunk but is_end_of_turn=true, will call TTS to flush buffer
+14:25:23.910 TTS Duplex: turn_eos already flushed, skipping TTS generation
+--- Chunk 33/36 --- decode 207.8ms | e2e 208.3ms | n_past 1994 | <|listen|>
+14:25:24.813 [prof] encoder index=34 VPM=111.0ms APM=38.9ms wall=111.1ms parallel_savings=38.8ms
+14:25:24.813 ⚠️ slide TRIGGERED: n_past=1994, chunk=77, trigger=2048, n_ctx=4096, n_keep=79, rounds=17
+14:25:24.815 ⚠️ slide DONE: n_past 1994→1751, freed 243, boundaries_kept=16, TTS KV cleared
+14:25:24.830 [prof] llm prefill (fused) n_past=1994->1828 tokens=-166 ms=17.6
+14:25:24.830 Duplex decode: sync round_idx 33 -> 34
+14:25:24.830 Duplex decode: start, n_past=1828, n_keep=79, n_ctx=4096
+14:25:24.904 Duplex decode: round boundary at n_past=1830, total=17
+14:25:24.904 [prof] llm decode n_past=1828->1830 tokens=2 ms=73.1 listen=1
+14:25:24.904 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 34/36 --- decode 202.0ms | e2e 202.2ms | n_past 1830 | <|listen|>
+14:25:25.806 [prof] encoder index=35 VPM=104.9ms APM=31.6ms wall=105.0ms parallel_savings=31.5ms
+14:25:25.819 [prof] llm prefill (fused) n_past=1830->1907 tokens=77 ms=13.1
+14:25:25.819 Duplex decode: sync round_idx 34 -> 35
+14:25:25.819 Duplex decode: start, n_past=1907, n_keep=79, n_ctx=4096
+14:25:25.14:25:2500.893 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+893 Duplex decode: round boundary at n_past=1909, total=18
+14:25:25.893 [prof] llm decode n_past=1907->1909 tokens=2 ms=74.2 listen=1
+--- Chunk 35/36 --- decode 192.5ms | e2e 192.7ms | n_past 1909 | <|listen|>
+14:25:26.815 [prof] encoder index=36 VPM=114.4ms APM=37.3ms wall=114.5ms parallel_savings=37.2ms
+14:25:26.831 [prof] llm prefill (fused) n_past=1909->1986 tokens=77 ms=15.2
+14:25:26.831 Duplex decode: sync round_idx 35 -> 36
+14:25:26.831 Duplex decode: start, n_past=1986, n_keep=79, n_ctx=4096
+14:25:26.904 Duplex decode: round boundary at n_past=1988, total=19
+14:25:26.904 [prof] llm decode n_past=1986->1988 tokens=2 ms=73.0 listen=1
+14:25:26.904 TTS Duplex: after queue - speek_done=0, llm_finish=1, token_ids.size=0, is_end_of_turn=0, llm_text.len=0
+--- Chunk 36/36 --- decode 203.2ms | e2e 203.4ms | n_past 1988 | <|listen|>
+14:25:26.905 omni_duplex_session_end: session destroyed
+
+=== Summary: 36/36 chunks | avg decode 227.4ms | avg e2e 227.6ms | speak 10 listen 26 ===
+
+[perf] JSON 报告已写入: /home/nika/livex/out/perf_q4/perf_report.json
+[perf] 运行 analyze_perf.py 生成可读报告与可行性判定。
+14:25:29.809 Duplex: encoder_thread stopped
+14:25:29.809 Duplex: llm_thread stopped
+14:25:29.810 Duplex: threads stopped & pipeline destroyed
+14:25:29.810 TTS thread (duplex mode) stopped
+14:25:29.810 T2W(C++) 线程: 停止
+audition_whisper_free_kv_cache: KV cache freed
+Token2Wav (C++): session released
+
+=== Duplex perf finished ===

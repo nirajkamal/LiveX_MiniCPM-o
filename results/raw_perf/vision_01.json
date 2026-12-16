@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.318, "t_done_ms": 609.667, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 608.216, "ms_total": 608.403, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.555, "t_done_ms": 1246.892, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 246.039, "ms_total": 246.241, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.900, "t_done_ms": 2235.321, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 234.048, "ms_total": 234.360, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.551, "t_done_ms": 3239.289, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 238.393, "ms_total": 238.617, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.495, "t_done_ms": 4242.785, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 241.976, "ms_total": 242.217, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.458, "t_done_ms": 5230.038, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 229.332, "ms_total": 229.502, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.433, "t_done_ms": 6426.000, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 425.225, "ms_total": 425.426, "n_past_after": 642, "text_len": 21, "text": "I see a man loading a"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.448, "t_done_ms": 7465.877, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 464.986, "ms_total": 465.318, "n_past_after": 726, "text_len": 15, "text": "suitcase onto a"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.484, "t_done_ms": 8326.802, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 325.991, "ms_total": 326.253, "n_past_after": 809, "text_len": 9, "text": "cart. The"},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.449, "t_done_ms": 9322.329, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 321.586, "ms_total": 321.806, "n_past_after": 892, "text_len": 18, "text": "setting looks like"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.454, "t_done_ms": 10397.582, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 396.815, "ms_total": 397.023, "n_past_after": 977, "text_len": 23, "text": "an airport parking lot."},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.433, "t_done_ms": 11374.331, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 373.530, "ms_total": 373.760, "n_past_after": 1061, "text_len": 14, "text": "There is a car"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.466, "t_done_ms": 12382.528, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 381.755, "ms_total": 381.996, "n_past_after": 1146, "text_len": 23, "text": "with its door open next"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.438, "t_done_ms": 13343.801, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 343.132, "ms_total": 343.267, "n_past_after": 1230, "text_len": 10, "text": "to him. He"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.494, "t_done_ms": 14324.926, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 324.139, "ms_total": 324.353, "n_past_after": 1313, "text_len": 17, "text": "is wearing casual"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.458, "t_done_ms": 15214.386, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 212.834, "ms_total": 213.041, "n_past_after": 1331, "text_len": 19, "text": "clothes and appears"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 7365.797, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7958.448, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8689.002, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9668.308, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10822.305, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11751.078, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12764.082, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13694.118, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14704.138, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15599.132, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

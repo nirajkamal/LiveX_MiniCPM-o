@@ -1,0 +1,36 @@
+persona_concierge rc=0 chunks=54 wall=76s
+memory_1turns rc=0 chunks=32 wall=56s
+memory/home/nika/livex/run_clips.sh: lmemory_6turns rc=139 chunks=78 wall=130s
+skip change_00
+skip change_01
+skip change_02
+skip change_03
+distract_tv rc=139 chunks=31 wall=88s
+skip gesture_call
+skip gesture_dislike
+skip gesture_fist
+gesture_like rc=0 chunks=15 wall=34s
+gesture_ok rc=0 chunks=15 wall=35s
+gesture_one rc=0 chunks=15 wall=35s
+gesture_palm rc=0 chunks=15 wall=34s
+gesture_peace rc=0 chunks=15 wall=33s
+gesture_rock rc=0 chunks=15 wall=33s
+gesture_stop rc=0 chunks=15 wall=32s
+interrupt_bargein rc=0 chunks=31 wall=50s
+latency_qa rc=0 chunks=88 wall=111s
+negative_00 rc=0 chunks=15 wall=31s
+negative_01 rc=0 chunks=15 wall=32s
+negative_02 rc=0 chunks=15 wall=32s
+negative_03 rc=0 chunks=15 wall=30s
+pause_midsentence rc=0 chunks=23 wall=41s
+skip vision_00
+vision_01 rc=0 chunks=16 wall=34s
+vision_02 rc=0 chunks=16 wall=40s
+vision_03 rc=0 chunks=16 wall=37s
+vision_04 rc=0 chunks=16 wall=35s
+vision_05 rc=0 chunks=16 wall=36s
+vision_06 rc=0 chunks=16 wall=34s
+vision_07 rc=0 chunks=16 wall=34s
+ALL_DONE
+               total        used        free      shared  buff/cache   available
+Mem:               9           0           4           0           4           9

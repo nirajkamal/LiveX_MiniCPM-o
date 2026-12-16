@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.188, "t_done_ms": 843.608, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 842.398, "ms_total": 842.830, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.275, "t_done_ms": 1263.655, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 260.264, "ms_total": 260.745, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.344, "t_done_ms": 2193.056, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 192.339, "ms_total": 192.617, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.284, "t_done_ms": 3216.179, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 215.604, "ms_total": 215.763, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.761, "t_done_ms": 4219.812, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 218.772, "ms_total": 218.987, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.802, "t_done_ms": 5229.060, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 227.696, "ms_total": 228.142, "n_past_after": 556, "text_len": 0, "text": ""},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.670, "t_done_ms": 6241.316, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 240.404, "ms_total": 240.593, "n_past_after": 635, "text_len": 0, "text": ""},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.427, "t_done_ms": 7220.507, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 219.800, "ms_total": 220.018, "n_past_after": 714, "text_len": 0, "text": ""},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.455, "t_done_ms": 8262.799, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 262.101, "ms_total": 262.270, "n_past_after": 793, "text_len": 0, "text": ""},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.480, "t_done_ms": 9369.728, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 368.973, "ms_total": 369.169, "n_past_after": 878, "text_len": 27, "text": "The tallest mountain in the"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.440, "t_done_ms": 10379.111, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 378.452, "ms_total": 378.586, "n_past_after": 961, "text_len": 14, "text": "world is Mount"},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.384, "t_done_ms": 11409.306, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 408.253, "ms_total": 408.834, "n_past_after": 1046, "text_len": 13, "text": "Everest. It's"},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.414, "t_done_ms": 12301.556, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 300.896, "ms_total": 301.075, "n_past_after": 1128, "text_len": 11, "text": "also called"},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.366, "t_done_ms": 13420.324, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 419.668, "ms_total": 419.863, "n_past_after": 1214, "text_len": 14, "text": "Chomolungma or"},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.350, "t_done_ms": 14313.416, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 312.761, "ms_total": 313.002, "n_past_after": 1296, "text_len": 5, "text": "Sacra"},
+    {"user_seq": 16, "frame_id": 16, "t_push_ms": 15000.323, "t_done_ms": 15411.599, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 410.908, "ms_total": 411.132, "n_past_after": 1382, "text_len": 20, "text": "go in some parts. It"},
+    {"user_seq": 17, "frame_id": 17, "t_push_ms": 16000.315, "t_done_ms": 16309.712, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 308.988, "ms_total": 309.347, "n_past_after": 1463, "text_len": 6, "text": "stands"},
+    {"user_seq": 18, "frame_id": 18, "t_push_ms": 17000.298, "t_done_ms": 17322.718, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 321.944, "ms_total": 322.273, "n_past_after": 1546, "text_len": 3, "text": "8,8"},
+    {"user_seq": 19, "frame_id": 19, "t_push_ms": 18001.866, "t_done_ms": 18402.740, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 397.927, "ms_total": 400.814, "n_past_after": 1630, "text_len": 4, "text": "48.8"},
+    {"user_seq": 20, "frame_id": 20, "t_push_ms": 19000.277, "t_done_ms": 19358.040, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 357.453, "ms_total": 357.682, "n_past_after": 1714, "text_len": 14, "text": "6 meters tall."},
+    {"user_seq": 21, "frame_id": 21, "t_push_ms": 20000.306, "t_done_ms": 20330.043, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 329.461, "ms_total": 329.662, "n_past_after": 1797, "text_len": 12, "text": "It's located"},
+    {"user_seq": 22, "frame_id": 22, "t_push_ms": 21000.260, "t_done_ms": 21169.539, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 169.022, "ms_total": 169.203, "n_past_after": 1814, "text_len": 13, "text": "on the border"},
+    {"user_seq": 23, "frame_id": 23, "t_push_ms": 22000.315, "t_done_ms": 22161.589, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 160.931, "ms_total": 161.199, "n_past_after": 1831, "text_len": 12, "text": "of China and"}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 10375.830, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10822.737, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11783.294, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 12644.978, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 13791.429, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 14648.933, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 15777.625, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 16641.200, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 17675.338, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 18772.687, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 19748.616, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 20675.227, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 21505.955, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 22547.545, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0}
+  ]
+}

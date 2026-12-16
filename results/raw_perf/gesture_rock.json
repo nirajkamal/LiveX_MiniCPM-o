@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.322, "t_done_ms": 612.580, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 611.980, "ms_total": 612.203, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.571, "t_done_ms": 1273.514, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 272.565, "ms_total": 272.860, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2008.652, "t_done_ms": 2220.607, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 211.707, "ms_total": 211.875, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.436, "t_done_ms": 3243.614, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 242.446, "ms_total": 242.668, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.780, "t_done_ms": 4421.491, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 420.418, "ms_total": 420.620, "n_past_after": 484, "text_len": 29, "text": "You're holding up two fingers"},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5001.066, "t_done_ms": 5406.834, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 405.520, "ms_total": 405.693, "n_past_after": 569, "text_len": 16, "text": "in a peace sign."},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6001.181, "t_done_ms": 6272.117, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 270.545, "ms_total": 270.869, "n_past_after": 650, "text_len": 0, "text": ""},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7001.088, "t_done_ms": 7224.648, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 223.264, "ms_total": 223.489, "n_past_after": 729, "text_len": 0, "text": ""},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8001.397, "t_done_ms": 8225.825, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 224.161, "ms_total": 224.371, "n_past_after": 808, "text_len": 0, "text": ""},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.529, "t_done_ms": 9275.527, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 274.706, "ms_total": 274.936, "n_past_after": 887, "text_len": 0, "text": ""},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.515, "t_done_ms": 10239.658, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 238.756, "ms_total": 238.979, "n_past_after": 966, "text_len": 0, "text": ""},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.540, "t_done_ms": 11597.099, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 596.201, "ms_total": 596.503, "n_past_after": 1045, "text_len": 0, "text": ""},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.379, "t_done_ms": 12240.773, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 240.015, "ms_total": 240.176, "n_past_after": 1124, "text_len": 0, "text": ""},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.458, "t_done_ms": 13084.863, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 83.932, "ms_total": 84.326, "n_past_after": 1137, "text_len": 0, "text": ""},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.472, "t_done_ms": 14100.628, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 99.881, "ms_total": 100.107, "n_past_after": 1150, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 5159.669, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 5824.855, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6693.938, "n_samples": 26880, "sample_rate": 24000, "duration_s": 1.1200, "is_final": true, "audio_turn_id": 0}
+  ]
+}

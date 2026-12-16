@@ -9,3 +9,5 @@ models/
 .env
 outputs/raw_audio/
 desktop.ini
+
+report/build/

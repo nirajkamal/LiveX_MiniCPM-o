@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "stream_interval_ms": 1000,
+    "n_threads": -1,
+    "sample_rate_hint": 24000,
+    "llm_path": "/home/nika/livex/models/MiniCPM-o-4_5-gguf/MiniCPM-o-4_5-Q4_K_M.gguf",
+    "vision_backend": "metal",
+    "use_tts": true,
+    "media_type": 2
+  },
+  "frames": [
+    {"user_seq": 1, "frame_id": 1, "t_push_ms": 0.384, "t_done_ms": 590.247, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 589.582, "ms_total": 589.736, "n_past_after": 161, "text_len": 0, "text": ""},
+    {"user_seq": 2, "frame_id": 2, "t_push_ms": 1000.482, "t_done_ms": 1215.869, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 214.704, "ms_total": 215.294, "n_past_after": 240, "text_len": 0, "text": ""},
+    {"user_seq": 3, "frame_id": 3, "t_push_ms": 2000.513, "t_done_ms": 2191.434, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 190.606, "ms_total": 190.810, "n_past_after": 319, "text_len": 0, "text": ""},
+    {"user_seq": 4, "frame_id": 4, "t_push_ms": 3000.503, "t_done_ms": 3216.828, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 216.027, "ms_total": 216.236, "n_past_after": 398, "text_len": 0, "text": ""},
+    {"user_seq": 5, "frame_id": 5, "t_push_ms": 4000.504, "t_done_ms": 4225.241, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 224.191, "ms_total": 224.645, "n_past_after": 477, "text_len": 0, "text": ""},
+    {"user_seq": 6, "frame_id": 6, "t_push_ms": 5000.457, "t_done_ms": 5383.275, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 382.432, "ms_total": 382.731, "n_past_after": 563, "text_len": 30, "text": "You're holding your thumb down"},
+    {"user_seq": 7, "frame_id": 7, "t_push_ms": 6000.499, "t_done_ms": 6353.794, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 352.738, "ms_total": 353.188, "n_past_after": 648, "text_len": 21, "text": "wards. That's usually"},
+    {"user_seq": 8, "frame_id": 8, "t_push_ms": 7000.507, "t_done_ms": 7375.147, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 374.290, "ms_total": 374.497, "n_past_after": 733, "text_len": 18, "text": "known as a \"thumbs"},
+    {"user_seq": 9, "frame_id": 9, "t_push_ms": 8000.498, "t_done_ms": 8347.897, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 347.138, "ms_total": 347.333, "n_past_after": 817, "text_len": 14, "text": "down\" gesture."},
+    {"user_seq": 10, "frame_id": 10, "t_push_ms": 9000.490, "t_done_ms": 9308.482, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 307.559, "ms_total": 307.917, "n_past_after": 900, "text_len": 14, "text": "It often means"},
+    {"user_seq": 11, "frame_id": 11, "t_push_ms": 10000.500, "t_done_ms": 10378.192, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 377.452, "ms_total": 377.615, "n_past_after": 986, "text_len": 23, "text": "dislike or disapproval."},
+    {"user_seq": 12, "frame_id": 12, "t_push_ms": 11000.487, "t_done_ms": 11272.419, "ok": true, "is_speak": true, "speak_turn_id": 0, "ms_decode": 271.703, "ms_total": 271.882, "n_past_after": 1067, "text_len": 0, "text": ""},
+    {"user_seq": 13, "frame_id": 13, "t_push_ms": 12000.508, "t_done_ms": 12216.392, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 215.527, "ms_total": 215.762, "n_past_after": 1146, "text_len": 0, "text": ""},
+    {"user_seq": 14, "frame_id": 14, "t_push_ms": 13000.497, "t_done_ms": 13092.607, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 91.770, "ms_total": 91.984, "n_past_after": 1159, "text_len": 0, "text": ""},
+    {"user_seq": 15, "frame_id": 15, "t_push_ms": 14000.723, "t_done_ms": 14101.137, "ok": true, "is_speak": false, "speak_turn_id": -1, "ms_decode": 100.062, "ms_total": 100.340, "n_past_after": 1172, "text_len": 0, "text": ""}
+  ],
+  "audio_chunks": [
+    {"t_complete_ms": 5830.675, "n_samples": 20160, "sample_rate": 24000, "duration_s": 0.8400, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 6804.752, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 7707.250, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 8657.800, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 9632.325, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 10694.070, "n_samples": 24000, "sample_rate": 24000, "duration_s": 1.0000, "is_final": false, "audio_turn_id": 0},
+    {"t_complete_ms": 11634.024, "n_samples": 28800, "sample_rate": 24000, "duration_s": 1.2000, "is_final": true, "audio_turn_id": 0}
+  ]
+}

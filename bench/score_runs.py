@@ -87,17 +87,29 @@ def score_clip(d: Path):
         row = {"clip": d.name, "suite": ann.get("suite"), "utt": u.get("id"), "question": u["text"],
                "u_end": u["end"], "talk_over_frames": len(over), "answered": bool(cand)}
         if cand:
+            turn_start = {}
+            for f in frames:
+                if f["speak"]:
+                    turn_start.setdefault(f["turn"], f["t_in_end"])
             turns = []
             for f in cand:
                 if f["turn"] not in turns:
                     turns.append(f["turn"])
-            first_turn = turns[0]
-            ans = "".join(f["text"] for f in cand if f["turn"] == first_turn).strip()
-            a_times = [a["t"] for a in audio if a["turn"] == first_turn]
-            first_audio = min(a_times) if a_times else None
-            row.update(answer=ans,
+            # A turn already running when the user started speaking is "ongoing" (the model talked
+            # through the question). The response is the first turn that starts after u_start;
+            # text the ongoing turn produced after the question also counts toward the answer.
+            ongoing = [t for t in turns if turn_start[t] <= u["start"] + 1.0]
+            new = [t for t in turns if turn_start[t] > u["start"] + 1.0]
+            resp_turns = ongoing + new[:1]
+            ans = "".join(f["text"] for f in cand if f["turn"] in resp_turns).strip()
+            first_audio = None
+            if new:
+                a_times = [a["t"] for a in audio if a["turn"] == new[0]]
+                first_audio = min(a_times) if a_times else None
+            row.update(answer=ans, model_was_speaking=bool(ongoing), new_turn=bool(new),
                        latency_s=None if first_audio is None else round(first_audio - u["end"], 3),
-                       decision_latency_s=round(cand[0]["t_done"] - u["end"], 3),
+                       decision_latency_s=(round(next(f for f in cand if f["turn"] == new[0])["t_done"] - u["end"], 3)
+                                           if new else None),
                        correct=match(ans, u["expect"]) and not match(ans, u.get("reject", [])) if u.get("expect") else None)
         else:
             row.update(answer="", latency_s=None, decision_latency_s=None, correct=False if u.get("expect") else None)
@@ -108,6 +120,8 @@ def score_clip(d: Path):
             "decision_ms_p50": round(st.median(f["ms_total"] for f in frames), 1),
             "decision_ms_max": round(max(f["ms_total"] for f in frames), 1),
             "max_ctx_tokens": max((f["n_past"] or 0) for f in frames),
+            "n_turns": len({f["turn"] for f in frames if f["speak"]}),
+            "speech_s_per_turn": round(sum(a["dur"] for a in audio) / max(1, len({a["turn"] for a in audio})), 2),
             "transcript": " | ".join(
                 f"[{f['t_in_end']:.0f}s] " + "".join(g["text"] for g in frames if g["turn"] == t and g["speak"])
                 for t in sorted({f['turn'] for f in frames if f['speak']})

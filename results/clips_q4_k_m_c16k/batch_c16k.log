@@ -1,0 +1,8 @@
+memory_1turns rc=0 chunks=32 wall=50s
+memory_3turns rc=0 chunks=51 wall=75s
+/home/nika/livex/run_clips.sh: line 16:  2096 Segmentation fault      timeout 900 ./build/bin/llama-omni-perf-duplex -m "$DST/MiniCPM-o-4_5-$Q.gguf" --test "$d/${name}_" "$n" --out-json "$o/perf_report.json" -o "$o" "$@" > "$o/run.log" 2>&1
+memory_6turns rc=139 chunks=78 wall=139s
+/home/nika/livex/run_clips.sh: line 16:  2856 Segmentation fault      timeout 900 ./build/bin/llama-omni-perf-duplex -m "$DST/MiniCPM-o-4_5-$Q.gguf" --test "$d/${name}_" "$n" --out-json "$o/perf_report.json" -o "$o" "$@" > "$o/run.log" 2>&1
+distract_tv rc=139 chunks=31 wall=89s
+peak_vram_mb=13186
+ALL_DONE
