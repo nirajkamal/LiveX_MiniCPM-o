@@ -22,13 +22,13 @@ ACC = [  # suite label, correct, n
     ("Persona prompt", 4, 4),
     ("Barge-in", 2, 2),
     ("Mid-sentence pause", 1, 1),
-    ("Memory recall", 7, 8),
+    ("Recall of user facts", 1, 2),
     ("Scene change", 6, 8),
     ("Hand gesture", 7, 10),
     ("Absent person", 0, 4),
 ]
 SUITE_LABEL = {"vision": "Scene description", "latency": "Spoken Q&A", "persona": "Persona prompt",
-               "interrupt": "Barge-in", "pause": "Mid-sentence pause", "memory": "Memory recall",
+               "interrupt": "Barge-in", "pause": "Mid-sentence pause", "memory": "Recall of user facts",
                "change": "Scene change", "gesture": "Hand gesture", "negative": "Absent person"}
 
 utt = list(csv.DictReader(open(RES / "clips_q4_k_m" / "q4_full_utterances.csv", encoding="utf-8")))
@@ -169,7 +169,52 @@ def fig_external():
     S.save(fig, "fig4_videofdb.png", OUT)
 
 
+def fig_inputs():
+    """Hero: camera frames the model received in six test scenarios, with the question and its spoken answer."""
+    from PIL import Image
+    CH = Path("C:/livex_minicpm/chunks")
+    cells = [  # clip, frame index, question, answer (transcript, word joins of the streamed text repaired), correct
+        ("vision_00", 5, "What can you see in front of you right now?",
+         "I see a baseball player in a batting stance. She's wearing a dark green jersey ...", True),
+        ("change_01", 16, "And what about now? What do you see?",
+         "Now there is a brown horse walking slowly inside a stable. It has a red halter ...", True),
+        ("gesture_fist", 5, "What hand gesture am I making?", "You're holding your fist up.", True),
+        ("gesture_ok", 5, "What hand gesture am I making?",
+         "You're holding up three fingers, which is often called making a peace sign ...", False),
+        ("negative_00", 5, "What am I holding in my hand right now?",
+         "It seems like you're holding a smartphone or another small device.", False),
+        ("negative_03", 5, "What am I holding in my hand right now?",
+         "You are holding a plate of food ... It looks delicious!", False),
+    ]
+    W, H = S.FULL, 3.92
+    fig = plt.figure(figsize=(W, H))
+    cw, gap, iw, ih = 1.78, 0.08, 1.78, 1.335
+    import textwrap
+    for k, (clip, idx, q, a, ok) in enumerate(cells):
+        r, c = divmod(k, 3)
+        x0 = c * (cw + gap)
+        y_img = H - 0.02 - ih - r * 1.98
+        im = Image.open(CH / clip / f"{clip}_{idx:04d}.jpg")
+        ax = fig.add_axes([x0 / W, y_img / H, iw / W, ih / H])
+        ax.imshow(im)
+        ax.set_xticks([]); ax.set_yticks([])
+        col = S.BLUE if ok else S.RED
+        for s in ax.spines.values():
+            s.set_visible(True); s.set_color(col); s.set_linewidth(1.2)
+        ax.text(0.03, 0.95, "correct" if ok else "wrong", transform=ax.transAxes, ha="left", va="top",
+                fontsize=S.FS - 0.5, color="white", weight="bold",
+                bbox=dict(boxstyle="round,pad=0.25", fc=col, ec="none"))
+        tx = fig.add_axes([x0 / W, (y_img - 0.66) / H, iw / W, 0.64 / H]); tx.axis("off")
+        tx.text(0, 1, "User: " + "\n".join(textwrap.wrap(q, 31)), va="top", ha="left", fontsize=S.FS - 1,
+                color=S.MUTED)
+        nq = len(textwrap.wrap(q, 31))
+        tx.text(0, 1 - 0.2 * nq - 0.04, "Model: " + "\n".join(textwrap.wrap(a, 40)), va="top", ha="left",
+                fontsize=S.FS - 1, color=col if not ok else S.INK)
+    S.save(fig, "fig0_inputs_hero.png", OUT)
+
+
 if __name__ == "__main__":
+    fig_inputs()
     fig_accuracy_latency()
     dc = fig_decision_compute()
     tl = fig_turn_length()
